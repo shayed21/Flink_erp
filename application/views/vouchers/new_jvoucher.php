@@ -1,0 +1,314 @@
+<?php $this->load->view('header/header'); ?>
+<?php $this->load->view('navbar/navbar'); ?>
+
+  <div class="content-wrapper">
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Journal Voucher</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>Dashboard">Dashboard</a></li>
+              <li class="breadcrumb-item active">Journal Voucher</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Journal Voucher Information</h3>
+              </div>
+
+              <div class="card-body">
+                <form method="POST" action="<?php echo site_url("Voucher/save_journal_voucher") ?>">
+                  <div class="col-md-12 col-sm-12 col-12">
+                    <div class="row">
+                      <?php 
+                    //   var_dump($caccount);
+                      $query = $this->db->select('vuid')
+                                    ->from('vaucher')
+                                    ->limit(1)
+                                    ->order_by('vuid','DESC')
+                                    ->get()
+                                    ->row();
+                      if($query)
+                        {
+                        $sn = $query->vuid+1;
+                        }
+                      else
+                        {
+                        $sn = 1;
+                        }
+                      $cn = strtoupper(substr($_SESSION['compname'],0,3));
+                      $pc = sprintf("%'05d", $sn);
+                    
+                      $cusid = 'JV-'.$cn.$pc;
+                      ?>
+                      <div class="form-group col-md-4 col-sm-4 col-12">
+                        <label>Voucher No. *</label>
+                        <input type="text" name="vuCode" class="form-control" value="<?php echo $cusid; ?>" required readonly >
+                      </div>
+                      <div class="form-group col-md-4 col-sm-4 col-12">
+                        <label>Date *</label>
+                        <input type="text" name="date" class="form-control datepicker" value="<?php echo date('m/d/Y') ?>" required >
+                      </div>
+                    </div>
+                    <input type="hidden" id="slNumber" value="2" required >
+                    
+                    <div class="row">
+                      <table class="table table-bordered table-striped">
+                        <thead>
+                          <tr>
+                            <th style="width: 10%;" >Dr / Cr</th>
+                            <th>Particulars</th>
+                            <th style="width: 15%;" >Debit</th>
+                            <th style="width: 15%;" >Credit</th>
+                            <th style="width: 7%;" >Action</th>
+                          </tr>
+                        </thead>
+                        <tbody id="addMList">
+                          <tr>
+                            <td>
+                              <select class="form-control select2" name="vptype[]" id='vptype_1' onchange="totaldebitcredit(1)" required >
+                                <option value="">Select One</option>
+                                <option value="1">Dr</option>
+                                <option value="2">Cr</option>
+                              </select>
+                            </td>  
+                            <td>
+                              <div style="width: 100%;">
+                              <select class="form-control select2" name="account[]" id="caType_1" onchange='totalcurrentbalance(1)' required >
+                                <option value="">Select One</option>
+                                <?php foreach($caccount as $value){ ?>
+                                <option value="<?php echo 'L'.$value->caid; ?>"><?php echo $value->cadetails.' ( '.$value->chMobile.' )'; ?></option>
+                                <?php } ?>
+                                <?php 
+                                    foreach($ledgers as $value){
+                                        if($value->caType == 'Cash' || $value->caType == 'Bank'){
+                                            continue;
+                                        }else{
+
+                                ?>
+                                <option value="<?php echo 'G'.$value->satid; ?>"><?php echo $value->caType; ?></option>
+                                <?php }} ?>
+                                <?php foreach($groups as $value){?>
+                                <option value="<?php echo 'M'.$value->matid; ?>"><?php echo $value->scaType; ?></option>
+                                <?php } ?>
+                              </select>
+                              </div>
+                              <p style="font-style: italic; margin-left: 20px;" id="acBalance_1" ></p>
+                            </td>       
+                            <td>
+                              <input type="text" class="form-control tDebit" name="dAmount[]" id='dAmount_1' onkeyup='calculatedebit()' value="0" required readonly="" >
+                            </td>
+                            <td>
+                              <input type="text" class="form-control tCredit" name="cAmount[]" id='cAmount_1' onkeyup='calculatecredit()' value="0" required readonly="" >
+                            </td>
+                            <td>
+                              <span class='btn btn-danger btn-sm' onclick='addmoreaccount()'><i class='fa fa-plus'></i></span>
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <td colspan="2" align="right" >Total Amount</td>        
+                            <td>
+                              <input type="text" class="form-control" name="tdAmount" id="tdAmount" value="0" required readonly >
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="tcAmount" id="tcAmount" value="0" required readonly >
+                            </td>
+                            <td></td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                    
+                    <div class="row">
+                      <div class="form-group col-md-4 col-sm-4 col-12">
+                        <label>Notes</label>
+                        <input type="text" class="form-control" name="note" placeholder="If have any notes" >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group col-md-12 col-sm-12 col-xs-12" style="margin-top:20px; text-align: center;">
+                    <button type="submit" class="btn btn-info" id="rvbutton" disabled="" ><i class="far fa-save"></i>&nbsp;&nbsp;Submit</button>
+                    <a href="<?php echo site_url('jVoucher') ?>" class="btn btn-danger" ><i class="fa fa-arrow-left" ></i>&nbsp;&nbsp;Back</a>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+<?php $this->load->view('footer/footer'); ?>
+    
+
+    <script type="text/javascript">
+      $('#accountType').on('change',function(){
+        var value = $(this).val();
+        $('#accountNo').empty();
+        getAccountNo(value, '#accountNo');
+        });
+        
+      function getAccountNo(value,place){
+        $(place).empty();
+        if(value != ''){
+          $.ajax({
+            url: '<?php echo site_url()?>Voucher/getAccountNo',
+            async: false,
+            dataType: "json",
+            data: 'id=' + value,
+            type: "POST",
+            success: function (data){
+              $(place).append(data);
+              $(place).trigger("chosen:updated");
+              }
+            });
+          }
+        else
+          {
+          customAlert('Please Select Account Type', "error", true);
+          }
+        }
+    </script>
+    
+    <script type="text/javascript">
+      function addmoreaccount()
+        {
+        var sl = $('#slNumber').val();
+        var url = '<?php echo base_url() ?>'+'Voucher/get_jvoucher_details/';
+            //alert(sl); alert(url);
+        $.ajax({
+          type: 'POST',
+          async: false,
+          url: url,
+          data : {"sl":sl},
+          dataType: 'json',
+          success: function (data)
+            {
+        //   alert(data);
+            $('#addMList').append(data);
+            // $('#items-list').append(html_code);
+            $(".select2").select2();
+            },
+          error:function(data){
+        //   alert(data);
+            alert('ERROR');
+            }
+          });
+        
+        var value = parseInt(document.getElementById('slNumber').value, 10);
+        value = isNaN(value) ? 0 : value;
+        value++;
+        document.getElementById('slNumber').value = value;
+        }
+    </script>
+    
+    <script type="text/javascript">
+      function totaldebitcredit(id){
+        var vptype = $('#vptype_'+id).val();
+          //alert(vptype); exit();
+        var va = 0;
+        if(vptype == 1)
+          {
+          $('#dAmount_'+id).removeAttr('readonly','readonly');
+          $('#cAmount_'+id).attr('readonly','readonly');
+          
+          $('#cAmount_'+id).val(va);
+          }
+        else if(vptype == 2)
+          {
+          $('#dAmount_'+id).attr('readonly','readonly');
+          $('#cAmount_'+id).removeAttr('readonly','readonly');
+          
+          $('#dAmount_'+id).val(va);
+          }
+        else
+          {
+          $('#dAmount_'+id).attr('readonly','readonly');
+          $('#cAmount_'+id).attr('readonly','readonly');
+          
+          $('#dAmount_'+id).val(va);
+          $('#cAmount_'+id).val(va);
+          }
+          
+        calculatedebit();
+        calculatecredit();
+        }
+      
+      function calculatedebit()
+        {
+        var sum=0;
+        $(".tDebit").each(function(){
+            sum += parseFloat($(this).val());
+            });
+            //alert(sum);
+        $('#tdAmount').val(parseFloat(sum).toFixed(2));
+        
+        calculatebutton();
+        }
+      
+      function calculatecredit()
+        {
+        var sum=0;
+        $(".tCredit").each(function(){
+            sum += parseFloat($(this).val());
+            });
+            //alert(sum);
+        $('#tcAmount').val(parseFloat(sum).toFixed(2));
+        
+        calculatebutton();
+        }
+      
+      function calculatebutton()
+        {
+        var tda = $('#tdAmount').val();
+        var tca = $('#tcAmount').val();
+        
+        if(tda == tca)
+          {
+          $('#rvbutton').removeAttr('disabled','disabled');
+          }
+        else
+          {
+          $('#rvbutton').attr('disabled','disabled');
+          }
+        }
+    </script>
+    
+    <script type="text/javascript">
+      function totalcurrentbalance(id){
+        var atid = $('#caType_'+id).val();
+        var url = '<?php echo base_url() ?>' + 'Voucher/get_account_current_balance_data';
+          //alert(atid); alert(url);
+        $.ajax({
+          method: 'POST',
+          url     : url,
+          dataType: 'json',
+          data    : {'atid' : atid},
+          success: function(data){
+            //alert(data);
+            var HTML = "<span> CR. BL. # "+data+"</span>";
+            //alert(HTML);
+            $('#acBalance_'+id).html(HTML);
+            },
+          error:function(){
+            alert('error');
+            }
+          });
+        }
+    </script>
+    
