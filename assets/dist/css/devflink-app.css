@@ -136,3 +136,91 @@ body.devflink-theme .df-card-title{
   color: rgba(16,24,40,.88);
 }
 
+/* List pages / DataTables - modern simple UI */
+body.devflink-theme .card-header{
+  border-bottom: 1px solid rgba(16,24,40,.08);
+}
+
+body.devflink-theme .df-card-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+body.devflink-theme .df-card-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+body.devflink-theme .btn{
+  border-radius: 10px;
+}
+body.devflink-theme .btn.btn-xs,
+body.devflink-theme .btn.btn-sm{
+  border-radius: 9px;
+}
+
+body.devflink-theme .table{
+  background:#ffffff;
+}
+body.devflink-theme .table thead th{
+  background:#f7f9fc;
+  border-bottom: 1px solid rgba(16,24,40,.10) !important;
+  color: rgba(16,24,40,.85);
+  font-weight: 800;
+  font-size: 13px;
+}
+body.devflink-theme .table td{
+  vertical-align: middle;
+}
+body.devflink-theme .table-bordered{
+  border-color: rgba(16,24,40,.10) !important;
+}
+body.devflink-theme .table-bordered td,
+body.devflink-theme .table-bordered th{
+  border-color: rgba(16,24,40,.10) !important;
+}
+
+body.devflink-theme .dataTables_wrapper .dataTables_length select,
+body.devflink-theme .dataTables_wrapper .dataTables_filter input{
+  border-radius: 10px;
+  border: 1px solid rgba(16,24,40,.14);
+  padding: 6px 10px;
+}
+
+body.devflink-theme .dt-buttons .btn{
+  background:#f3f6ff !important;
+  border: 1px solid rgba(47,125,255,.22) !important;
+  color: rgba(16,24,40,.85) !important;
+  box-shadow: none !important;
+}
+body.devflink-theme .dt-buttons .btn:hover{
+  background:#eaf0ff !important;
+  border-color: rgba(47,125,255,.35) !important;
+}
+
+/* Action icon buttons */
+body.devflink-theme .df-action{
+  width: 34px;
+  height: 34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 10px;
+  padding:0;
+}
+
+/* Action button extensions */
+body.devflink-theme .df-actions{display:inline-flex;gap:8px;flex-wrap:wrap;}
+body.devflink-theme .df-action{border:none;transition:all .16s ease;}
+body.devflink-theme .df-action i{font-size:14px;}
+body.devflink-theme .df-action.df-action--view{background:rgba(47,125,255,.10);color:#2f7dff;}
+body.devflink-theme .df-action.df-action--view:hover{background:rgba(47,125,255,.18);}
+body.devflink-theme .df-action.df-action--edit{background:rgba(16,185,129,.10);color:#10b981;}
+body.devflink-theme .df-action.df-action--edit:hover{background:rgba(16,185,129,.18);}
+body.devflink-theme .df-action.df-action--delete{background:rgba(239,68,68,.10);color:#ef4444;}
+body.devflink-theme .df-action.df-action--delete:hover{background:rgba(239,68,68,.18);}
+body.devflink-theme .df-action.df-action--barcode{background:rgba(245,158,11,.10);color:#f59e0b;}
+body.devflink-theme .df-action.df-action--barcode:hover{background:rgba(245,158,11,.18);}

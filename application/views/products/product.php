@@ -49,15 +49,18 @@
           <div class="col-md-12 col-sm-12 col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title"><?= $title;?> List</h3>
-                <?php if($_SESSION['new_product'] == 1){ ?>
-                <button type="button" class="btn btn-primary newProduct" data-toggle="modal" data-target=".bs-example-modal-newProduct" style="float: right; margin-left: 10px;" ><i class="fa fa-plus"></i>&nbsp;New <?= $title;?></button>
-                <?php } if($_SESSION['store_product'] == 1){ ?>
-                <button type="button" class="btn btn-danger product_store" data-toggle="modal" data-target=".bs-example-modal-product_store" style="float: right; margin-left: 10px;" ><i class="fa fa-plus"></i>&nbsp;Store <?= $title;?></button>
-                <button type="button" class="btn damageProduct" data-toggle="modal" data-target=".bs-example-modal-damageProduct" style="float: right; margin-left: 10px;background-color:#a700b2; color: white;" ><i class="fa fa-plus"></i>&nbsp;Damage <?= $title;?></button>
-                <?php } ?>
-                <button type="button" class="btn btn-success template" data-toggle="modal" data-target=".bs-example-modal-template" style="float: right; margin-right: 10px;" ><i class="fa fa-plus"></i> Set Opening Stock</button>
-                <!--<button type="button" class="btn btn-success template" data-toggle="modal" data-target=".bs-example-modal-template" style="float: right" ><i class="fa fa-plus"></i> Import</button>-->
+                <div class="df-card-header">
+                  <h3 class="card-title df-card-title"><?= $title;?> List</h3>
+                  <div class="df-card-actions">
+                    <button type="button" class="btn btn-success template" data-toggle="modal" data-target=".bs-example-modal-template"><i class="fa fa-plus"></i> Set Opening Stock</button>
+                    <?php if($_SESSION['store_product'] == 1){ ?>
+                    <button type="button" class="btn damageProduct" data-toggle="modal" data-target=".bs-example-modal-damageProduct" style="background-color:#a700b2; color: white;"><i class="fa fa-plus"></i>&nbsp;Damage <?= $title;?></button>
+                    <button type="button" class="btn btn-danger product_store" data-toggle="modal" data-target=".bs-example-modal-product_store"><i class="fa fa-plus"></i>&nbsp;Store <?= $title;?></button>
+                    <?php } if($_SESSION['new_product'] == 1){ ?>
+                    <button type="button" class="btn btn-primary newProduct" data-toggle="modal" data-target=".bs-example-modal-newProduct"><i class="fa fa-plus"></i>&nbsp;New <?= $title;?></button>
+                    <?php } ?>
+                  </div>
+                </div>
               </div>
 
               <div class="card-body">
@@ -120,14 +123,15 @@
                       <td><?php echo ($value['showStockR'] > 0)?$value['showStockR']:$value['showStockF']; ?></td>
                       <td><?php echo $st; ?> / <?php echo $dst; ?></td>
                       <td>
-                        <a class="btn btn-primary btn-xs" href="<?php echo site_url().'viewProduct/'.$value['pid']; ?>"><i class="fa fa-eye"></i></a>
-                        <?php if($_SESSION['edit_product'] == 1){ ?>
-                        <a class="btn btn-success btn-xs" href="<?php echo site_url().'editProduct/'.$value['pid']; ?>"><i class="fa fa-edit"></i></a>
-                        <?php } if($_SESSION['delete_product'] == 1){ ?>
-                        <a class="btn btn-danger btn-xs" href="<?php echo site_url('Product/delete_products').'/'.$value['pid']; ?>" onclick="return confirm('Are you sure you want to Delete this Product ?');"><i class="fa fa-trash"></i></a>
-                        <a class="btn btn-warning btn-xs" href="<?php echo site_url().'pBarcode/'.$value['pid']; ?>"><i class="fa fa-barcode"></i></a>
-                        <!--<a class="btn btn-warning btn-xs" href="<?php echo site_url().'pQrcode/'.$value['pid']; ?>"><i class="fa fa-qrcode"></i></a>-->
-                        <?php } ?>
+                        <div class="df-actions">
+                          <a class="df-action df-action--view" href="<?php echo site_url().'viewProduct/'.$value['pid']; ?>" title="View"><i class="fa fa-eye"></i></a>
+                          <?php if($_SESSION['edit_product'] == 1){ ?>
+                          <a class="df-action df-action--edit" href="<?php echo site_url().'editProduct/'.$value['pid']; ?>" title="Edit"><i class="fa fa-edit"></i></a>
+                          <?php } if($_SESSION['delete_product'] == 1){ ?>
+                          <a class="df-action df-action--delete" href="<?php echo site_url('Product/delete_products').'/'.$value['pid']; ?>" onclick="return confirm('Are you sure you want to Delete this Product ?');" title="Delete"><i class="fa fa-trash"></i></a>
+                          <a class="df-action df-action--barcode" href="<?php echo site_url().'pBarcode/'.$value['pid']; ?>" title="Barcode"><i class="fa fa-barcode"></i></a>
+                          <?php } ?>
+                        </div>
                       </td>
                     </tr>   
                     <?php } ?> 
