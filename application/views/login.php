@@ -3,11 +3,11 @@
 <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/devflink-login.css">
 
 <body class="devflink-auth">
-  <?php
-    $exception = $this->session->userdata('exception');
-    if (isset($exception)) {
-      echo $exception;
-      $this->session->unset_userdata('exception');
+	<?php
+  $exception = $this->session->userdata('exception');
+  if (isset($exception)) {
+    echo $exception;
+    $this->session->unset_userdata('exception');
     }
   ?>
 
@@ -44,7 +44,7 @@
               required
               autofocus
             />
-          </div>
+		</div>
         </div>
 
         <div class="devflink-field">
@@ -70,7 +70,7 @@
           <label class="devflink-check">
             <input type="checkbox" id="remember" name="remember" value="1">
             <span>Remember me</span>
-          </label>
+        </label>
           <a class="devflink-link" href="<?php echo base_url('forgetPassword'); ?>">Forgot password?</a>
         </div>
 
@@ -88,7 +88,7 @@
     </section>
   </main>
 
-  <script>
+	<script>
     (function () {
       var btn = document.getElementById('togglePassword');
       var input = document.getElementById('password');
@@ -98,9 +98,9 @@
         var isPassword = input.getAttribute('type') === 'password';
         input.setAttribute('type', isPassword ? 'text' : 'password');
         btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
-      });
+		});
     })();
-  </script>
+	</script>
 </body>
 
 </html>

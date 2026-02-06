@@ -79,7 +79,13 @@
     <aside class="main-sidebar elevation-4">
       <a href="<?php echo base_url(); ?>Dashboard" class="brand-link">
         <?php $company = $this->pm->company_details(); ?>
-        <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Logo" class="brand-image" style="opacity:.9;">
+        <?php if($company && !empty($company->com_logo)){ ?>
+          <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Company Logo" class="brand-image df-brand-logo">
+        <?php } else { ?>
+          <span class="df-brand-fallback">
+            <span class="df-brand-fallback-icon"><i class="fas fa-layer-group"></i></span>
+          </span>
+        <?php } ?>
       </a>
       <div class="sidebar">
         <?php $this->load->view('sidebar/sidebar'); ?>
