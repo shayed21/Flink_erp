@@ -7133,6 +7133,71 @@ public function get_top_sales_product_data()
   return $query;  
 }
 
+/**
+ * Dashboard: last N days sales & purchase totals (real data)
+ * Returns: ['labels'=>[], 'sales'=>[], 'purchase'=>[]]
+ */
+public function dashboard_last_n_days_sales_purchase($days = 30)
+  {
+  $days = (int) $days;
+  if ($days < 1) { $days = 1; }
+  if ($days > 120) { $days = 120; }
+
+  $end = new DateTime('today');
+  $start = (clone $end)->modify('-'.($days - 1).' days');
+
+  $labels = [];
+  $salesMap = [];
+  $purchaseMap = [];
+
+  // Sales by day
+  $salesQ = $this->db->select('saDate as d, SUM(tAmount) as total', false)
+                    ->from('sales')
+                    ->where('saDate >=', $start->format('Y-m-d'))
+                    ->where('saDate <=', $end->format('Y-m-d'))
+                    ->group_by('saDate')
+                    ->get()
+                    ->result();
+
+  foreach ($salesQ as $row)
+    {
+    $salesMap[$row->d] = (float) $row->total;
+    }
+
+  // Purchase by day
+  $purchaseQ = $this->db->select('puDate as d, SUM(tAmount) as total', false)
+                       ->from('purchase')
+                       ->where('puDate >=', $start->format('Y-m-d'))
+                       ->where('puDate <=', $end->format('Y-m-d'))
+                       ->group_by('puDate')
+                       ->get()
+                       ->result();
+
+  foreach ($purchaseQ as $row)
+    {
+    $purchaseMap[$row->d] = (float) $row->total;
+    }
+
+  // Fill missing days with 0
+  $sales = [];
+  $purchase = [];
+  $cur = clone $start;
+  for ($i = 0; $i < $days; $i++)
+    {
+    $key = $cur->format('Y-m-d');
+    $labels[] = $cur->format('d M');
+    $sales[] = isset($salesMap[$key]) ? $salesMap[$key] : 0;
+    $purchase[] = isset($purchaseMap[$key]) ? $purchaseMap[$key] : 0;
+    $cur->modify('+1 day');
+    }
+
+  return [
+    'labels' => $labels,
+    'sales' => $sales,
+    'purchase' => $purchase
+      ];
+}
+
 public function office_time_update($offdata,$result)
   {
   $query = $this->db->where_not_in('ot_id',$result)

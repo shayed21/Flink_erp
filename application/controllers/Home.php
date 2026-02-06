@@ -30,6 +30,9 @@ public function index()
   
     //best sale part
   $data['sales'] = $this->pm->get_top_sales_product_data();
+
+  // charts (real data) - last 30 days sales vs purchase
+  $data['sp_30'] = $this->pm->dashboard_last_n_days_sales_purchase(30);
     
   $this->load->view('home',$data);
 }

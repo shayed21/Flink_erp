@@ -87,3 +87,52 @@ body.devflink-theme .card{
   box-shadow: 0 10px 26px rgba(16,24,40,.06);
 }
 
+/* Dashboard polish */
+body.devflink-theme .content-header h1{
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+body.devflink-theme .df-kpi{
+  border: 1px solid rgba(16,24,40,.08);
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 16px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  height: 100%;
+}
+body.devflink-theme .df-kpi__meta{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+body.devflink-theme .df-kpi__label{
+  color: rgba(16,24,40,.62);
+  font-size: 13px;
+}
+body.devflink-theme .df-kpi__value{
+  font-size: 22px;
+  font-weight: 800;
+  color: rgba(16,24,40,.92);
+  line-height: 1.1;
+}
+body.devflink-theme .df-kpi__icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(47,125,255,.10);
+  color: var(--df-accent);
+  flex: 0 0 auto;
+}
+
+body.devflink-theme .df-card-title{
+  font-weight: 800;
+  color: rgba(16,24,40,.88);
+}
+
