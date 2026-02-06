@@ -1,0 +1,89 @@
+:root{
+  --df-blue-950:#07102a;
+  --df-blue-900:#0b1733;
+  --df-blue-850:#0e1f44;
+  --df-blue-800:#112a5a;
+  --df-blue-700:#1c3f8f;
+  --df-accent:#2f7dff;
+  --df-text:#eaf2ff;
+  --df-muted:rgba(234,242,255,.72);
+  --df-border:rgba(255,255,255,.10);
+}
+
+/* Apply theme when body has this class */
+body.devflink-theme{
+  background:#f4f7fb;
+}
+
+/* Header / Navbar */
+body.devflink-theme .main-header.navbar{
+  background: var(--df-blue-900) !important;
+  border-bottom: 1px solid rgba(0,0,0,.08) !important;
+}
+body.devflink-theme .main-header.navbar .nav-link{
+  color: rgba(234,242,255,.90) !important;
+}
+body.devflink-theme .main-header.navbar .nav-link:hover{
+  color: #ffffff !important;
+}
+
+/* Sidebar */
+body.devflink-theme .main-sidebar{
+  background: var(--df-blue-950) !important;
+  border-right: 1px solid rgba(0,0,0,.10);
+}
+
+body.devflink-theme .brand-link{
+  background: var(--df-blue-950) !important;
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+body.devflink-theme .brand-link .brand-image{
+  border-radius: 10px;
+}
+
+body.devflink-theme .nav-sidebar .nav-link{
+  color: rgba(234,242,255,.82) !important;
+  border-radius: 10px;
+  margin: 4px 10px;
+}
+body.devflink-theme .nav-sidebar .nav-link:hover{
+  background: rgba(255,255,255,.06) !important;
+  color:#ffffff !important;
+}
+body.devflink-theme .nav-sidebar .nav-link.active{
+  background: rgba(47,125,255,.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(47,125,255,.35);
+}
+body.devflink-theme .nav-sidebar .nav-icon{
+  color: rgba(234,242,255,.78) !important;
+}
+body.devflink-theme .nav-sidebar .nav-link.active .nav-icon{
+  color: #ffffff !important;
+}
+
+/* Submenu */
+body.devflink-theme .nav-treeview{
+  padding-left: 6px;
+}
+body.devflink-theme .nav-treeview .nav-link{
+  margin-left: 16px;
+  background: transparent !important;
+}
+
+/* Footer */
+body.devflink-theme .main-footer{
+  background: #ffffff !important;
+  border-top: 1px solid rgba(16,24,40,.08) !important;
+  color: rgba(16,24,40,.70) !important;
+}
+body.devflink-theme .main-footer a{
+  color: var(--df-accent) !important;
+}
+
+/* Small UI polish */
+body.devflink-theme .card{
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(16,24,40,.06);
+}
+

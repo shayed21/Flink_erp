@@ -1,6 +1,8 @@
-  <footer class="main-footer" style="background-color: #001e91; ">
-    <?php $company = $this->pm->company_details(); ?>
-    <strong>Copyright &copy; <?php echo date("Y"); ?> <a id="kkml" href="<?php echo $company->com_web; ?>" target="_blank" ><?php echo $company->com_name; ?></a> .</strong> All rights reserved.
+  <footer class="main-footer">
+    <div class="float-right d-none d-sm-inline">
+      Developed by <a href="<?php echo base_url(); ?>" target="_blank" rel="noopener">DevFlink</a>
+    </div>
+    <strong>Copyright &copy; <?php echo date("Y"); ?>.</strong> All rights reserved.
   </footer>
 </div>
 

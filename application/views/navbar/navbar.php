@@ -41,9 +41,9 @@
       }
   </style>
 
-<body class="hold-transition sidebar-mini">
+<body class="hold-transition sidebar-mini devflink-theme">
   <div class="wrapper">
-    <nav class="main-header navbar navbar-expand navbar-dark" style="background-color: #001e91; ">
+    <nav class="main-header navbar navbar-expand navbar-dark">
       <ul class="navbar-nav">
         <li class="nav-item">
           <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
@@ -87,7 +87,7 @@
         </li>
       </ul>
     </nav>
-    <aside class="main-sidebar elevation-4" style="background-color: #B9E9FC;">
+    <aside class="main-sidebar elevation-4">
       <a href="<?php echo base_url(); ?>Dashboard" class="brand-link">
       <?php $company = $this->pm->company_details(); ?>
       <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Logo" class="brand-image" style="margin-left: 0px; opacity: .8">

@@ -82,7 +82,7 @@
         <div class="devflink-auth__footer">
           <span>© <?php echo date('Y'); ?> DevFlink</span>
           <span class="devflink-auth__dot">•</span>
-          <span>Inflame Solutions Ltd.</span>
+          <span>DevFlink</span>
         </div>
       </form>
     </section>
