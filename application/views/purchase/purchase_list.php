@@ -32,10 +32,14 @@
           <div class="col-md-12 col-sm-12 col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Purchase List</h3>
-                <?php if($_SESSION['new_purchase'] == 1){ ?>
-                <a href="<?php echo site_url('newPurchase'); ?>" class="btn btn-primary" style="float: right;" ><i class="fa fa-plus"></i>&nbsp;New Purchase</a>
-                <?php } ?>
+                <div class="df-card-header">
+                  <h3 class="card-title df-card-title">Purchase List</h3>
+                  <div class="df-card-actions">
+                    <?php if($_SESSION['new_purchase'] == 1){ ?>
+                    <a href="<?php echo site_url('newPurchase'); ?>" class="btn btn-primary"><i class="fa fa-plus"></i>&nbsp;New Purchase</a>
+                    <?php } ?>
+                  </div>
+                </div>
               </div>
 
               <div class="card-body">
@@ -172,14 +176,16 @@
                     
                         ?>
                       <td>
-                        <a class="btn btn-primary btn-xs" href="<?php echo site_url().'viewPurchase/'.$value['puid']; ?>"><i class="fa fa-eye"></i></a>
-                        <?php if($_SESSION['edit_purchase'] == 1){ ?>
-                        <a class="btn btn-success btn-xs" href="<?php echo site_url().'editPurchase/'.$value['puid']; ?>"><i class="fa fa-edit"></i></a>
-                        <?php } if($_SESSION['delete_purchase'] == 1){ ?>
-                        <a class="btn btn-danger btn-xs" href="<?php echo site_url('Purchase/delete_purchases').'/'.$value['puid'].'/'.$value['challan']; ?>" onclick="return confirm('Are you sure you want to delete this Purchase ?');" ><i class="fa fa-trash"></i></a>
-                        <?php } if($_SESSION['approve_purchase'] == 1){ ?>
-                        <a class="btn btn-warning btn-xs" href="<?php echo site_url().'approvePurchase/'.$value['puid']; ?>"  onclick="return confirm('Are you sure you want to Approve this Order ?');" title="approve" ><i class="fa fa-check"></i></a>
-                        <?php } ?>
+                        <div class="df-actions">
+                          <a class="df-action df-action--view" href="<?php echo site_url().'viewPurchase/'.$value['puid']; ?>" title="View"><i class="fa fa-eye"></i></a>
+                          <?php if($_SESSION['edit_purchase'] == 1){ ?>
+                          <a class="df-action df-action--edit" href="<?php echo site_url().'editPurchase/'.$value['puid']; ?>" title="Edit"><i class="fa fa-edit"></i></a>
+                          <?php } if($_SESSION['delete_purchase'] == 1){ ?>
+                          <a class="df-action df-action--delete" href="<?php echo site_url('Purchase/delete_purchases').'/'.$value['puid'].'/'.$value['challan']; ?>" onclick="return confirm('Are you sure you want to delete this Purchase ?');" title="Delete"><i class="fa fa-trash"></i></a>
+                          <?php } if($_SESSION['approve_purchase'] == 1){ ?>
+                          <a class="df-action df-action--barcode" href="<?php echo site_url().'approvePurchase/'.$value['puid']; ?>" onclick="return confirm('Are you sure you want to Approve this Order ?');" title="Approve"><i class="fa fa-check"></i></a>
+                          <?php } ?>
+                        </div>
                       </td>
                     </tr>
                     <?php } ?>

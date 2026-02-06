@@ -32,10 +32,14 @@
           <div class="col-md-12 col-sm-12 col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Sales List</h3>
-                <?php if($_SESSION['new_sale'] == 1){ ?>
-                <a href="<?php echo site_url('newSale') ?>" class="btn btn-primary" style="float: right; margin-right: 10px;" ><i class="fa fa-plus"></i> New Sale</a>
-                <?php } ?>
+                <div class="df-card-header">
+                  <h3 class="card-title df-card-title">Sales List</h3>
+                  <div class="df-card-actions">
+                    <?php if($_SESSION['new_sale'] == 1){ ?>
+                    <a href="<?php echo site_url('newSale') ?>" class="btn btn-primary"><i class="fa fa-plus"></i> New Sale</a>
+                    <?php } ?>
+                  </div>
+                </div>
               </div>
 
               <div class="card-body">
@@ -173,22 +177,20 @@
                     
                         ?>
                       <td>
-                        <?php if($value['status'] == 1){ ?>
-                        <a class="btn btn-primary btn-xs" href="<?php echo site_url().'viewSale/'.$value['said']; ?>"><i class="fa fa-eye"></i></a>
-                        <?php } 
-                        else { ?>
-                        <a class="btn btn-primary btn-xs" href="<?php echo site_url().'printPSale/'.$value['said']; ?>"><i class="fa fa-eye"></i></a>
-                        <?php } ?>
-                        <?php if($_SESSION['edit_sale'] == 1){ ?>
-                        <?php if($value['sstatus']==0){ ?>
-                        <a class="btn btn-success btn-xs" href="<?php echo site_url().'editSale/'.$value['said']; ?>"><i class="fa fa-edit"></i></a>
-                        <?php } ?>
-                        <?php } if($_SESSION['delete_sale'] == 1){ ?>
-                        <a class="btn btn-danger btn-xs" href="<?php echo site_url('Sale/delete_sales').'/'.$value['said'].'/'.$value['invoice']; ?>" onclick="return confirm('Are you sure you want to Delete this Sales ?');" ><i class="fa fa-trash"></i></a>
-                        <?php } if($_SESSION['approve_sale'] == 1){ ?>
-                        <?php if($value['sstatus'] == 0){ ?>
-                        <a class="btn btn-xs" href="<?php echo site_url().'approveSale/'.$value['said']; ?>" onclick="return confirm('Are you sure you want to Approve this Order ?');" title="approve" style="background-color:#ffec07;color: black;"><i class="fa fa-check"></i></a>
-                        <?php } } ?>
+                        <div class="df-actions">
+                          <?php if($value['status'] == 1){ ?>
+                          <a class="df-action df-action--view" href="<?php echo site_url().'viewSale/'.$value['said']; ?>" title="View"><i class="fa fa-eye"></i></a>
+                          <?php } else { ?>
+                          <a class="df-action df-action--view" href="<?php echo site_url().'printPSale/'.$value['said']; ?>" title="Print"><i class="fa fa-eye"></i></a>
+                          <?php } ?>
+                          <?php if($_SESSION['edit_sale'] == 1 && $value['sstatus']==0){ ?>
+                          <a class="df-action df-action--edit" href="<?php echo site_url().'editSale/'.$value['said']; ?>" title="Edit"><i class="fa fa-edit"></i></a>
+                          <?php } if($_SESSION['delete_sale'] == 1){ ?>
+                          <a class="df-action df-action--delete" href="<?php echo site_url('Sale/delete_sales').'/'.$value['said'].'/'.$value['invoice']; ?>" onclick="return confirm('Are you sure you want to Delete this Sales ?');" title="Delete"><i class="fa fa-trash"></i></a>
+                          <?php } if($_SESSION['approve_sale'] == 1 && $value['sstatus'] == 0){ ?>
+                          <a class="df-action" href="<?php echo site_url().'approveSale/'.$value['said']; ?>" onclick="return confirm('Are you sure you want to Approve this Order ?');" title="Approve" style="background:rgba(255,236,7,.15);color:#d4af00;"><i class="fa fa-check"></i></a>
+                          <?php } ?>
+                        </div>
                       </td>
                     </tr>   
                     <?php } ?> 

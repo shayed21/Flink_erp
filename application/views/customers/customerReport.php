@@ -24,7 +24,7 @@
           <div class="col-md-12 col-sm-12 col-12">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">Account Receivable Reports</h3>
+                <h3 class="card-title df-card-title">Account Receivable Reports</h3>
               </div>
 
               <div class="card-body">
