@@ -189,11 +189,7 @@
                         // echo '<pre>';print_r($tsta);
                         
                         // list of vouchers with catType G (sub_atype)
-                        $ts2ta = $this->db->select("
-                                              SUM(voucher_particular.cAmount) as ctotal,
-                                              SUM(voucher_particular.dAmount) as dtotal,
-                                              sub_atype.matid,
-                                              vaucher.vuDate")
+                        $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                     ->from('voucher_particular')
                                     ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                     ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -238,11 +234,7 @@
                                     ->get()
                                     ->row();
                 
-                        $ts2ta = $this->db->select("
-                                              SUM(voucher_particular.cAmount) as ctotal,
-                                              SUM(voucher_particular.dAmount) as dtotal,
-                                              sub_atype.matid,
-                                              vaucher.vuDate")
+                        $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                     ->from('voucher_particular')
                                     ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                     ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -284,11 +276,7 @@
                                     ->get()
                                     ->row();
                 
-                        $ts2ta = $this->db->select("
-                                              SUM(voucher_particular.cAmount) as ctotal,
-                                              SUM(voucher_particular.dAmount) as dtotal,
-                                              sub_atype.matid,
-                                              vaucher.vuDate")
+                        $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                     ->from('voucher_particular')
                                     ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                     ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -328,11 +316,7 @@
                                     ->get()
                                     ->row();
                 
-                        $ts2ta = $this->db->select("
-                                              SUM(voucher_particular.cAmount) as ctotal,
-                                              SUM(voucher_particular.dAmount) as dtotal,
-                                              sub_atype.matid,
-                                              vaucher.vuDate")
+                        $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                     ->from('voucher_particular')
                                     ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                     ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1126,11 +1110,7 @@
                         ->get()
                         ->row();
     
-            $asse2ts = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $asse2ts = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1175,11 +1155,7 @@
                         ->get()
                         ->row();
     
-            $asse2ts = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $asse2ts = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1223,11 +1199,7 @@
                         ->get()
                         ->row();
     
-            $asse2ts = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $asse2ts = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1269,11 +1241,7 @@
                         ->get()
                         ->row();
     
-            $asse2ts = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $asse2ts = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1350,11 +1318,7 @@
                         ->get()
                         ->row();
     
-            $liabili2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $liabili2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1399,11 +1363,7 @@
                         ->get()
                         ->row();
     
-            $liabili2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $liabili2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1447,11 +1407,7 @@
                         ->get()
                         ->row();
     
-            $liabili2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $liabili2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1493,11 +1449,7 @@
                         ->get()
                         ->row();
     
-            $liabili2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $liabili2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1574,11 +1526,7 @@
                         ->get()
                         ->row();
     
-            $equi2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $equi2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1623,11 +1571,7 @@
                         ->get()
                         ->row();
     
-            $equi2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $equi2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1671,11 +1615,7 @@
                         ->get()
                         ->row();
     
-            $equi2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $equi2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -1717,11 +1657,7 @@
                         ->get()
                         ->row();
     
-            $equi2ty = $this->db->select("
-                                  SUM(voucher_particular.cAmount) as ctotal,
-                                  SUM(voucher_particular.dAmount) as dtotal,
-                                  sub_atype.matid,
-                                  vaucher.vuDate")
+            $equi2ty = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                         ->from('voucher_particular')
                         ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                         ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')

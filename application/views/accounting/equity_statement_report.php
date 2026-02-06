@@ -198,7 +198,7 @@
     $tcia += (($tp*$tpa)-($tp*$tsa));
     } 
     
-                          $s1capital = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.satid")
+                          $s1capital = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                           ->FROM('child_atype')
                                           ->join('voucher_particular','voucher_particular.caid = child_atype.caid','left')
                                           ->WHERE('child_atype.satid',14)
@@ -230,7 +230,7 @@
                             $s2cpta = 0;
                             }
                         
-                          $d1capital = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.satid")
+                          $d1capital = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                           ->FROM('child_atype')
                                           ->join('voucher_particular','voucher_particular.caid = child_atype.caid','left')
                                           ->WHERE('child_atype.satid',78)
@@ -416,4 +416,5 @@
   </div>
 
 <?php $this->load->view('footer/footer'); ?>
+
 

@@ -194,8 +194,7 @@ body.devflink-theme .df-dropdown-logout:hover{
 body.devflink-theme .main-sidebar{
   background:var(--df-blue-950)!important;
   border-right:1px solid rgba(0,0,0,.10);
-  /* keep fixed width so menu stays aligned even with different logos */
-  width:250px;
+  box-sizing:border-box;
 }
 body.devflink-theme .brand-link{
   background:var(--df-blue-950)!important;

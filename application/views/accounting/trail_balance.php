@@ -197,7 +197,7 @@
                               //var_dump($data['report']); exit();
                             if($report == 'dailyReports')
                               {
-                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -206,7 +206,7 @@
                                             ->where('vuDate <', $sdate)
                                             ->get()
                                             ->row();
-                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -215,7 +215,7 @@
                                             ->where('vuDate <', $sdate)
                                             ->get()
                                             ->row();
-                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -225,7 +225,7 @@
                                             ->row();
                                             
                                             
-                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -235,7 +235,7 @@
                                             ->where('vuDate <=', $edate)
                                             ->get()
                                             ->row();
-                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -245,7 +245,7 @@
                                             ->where('vuDate <=', $edate)
                                             ->get()
                                             ->row();
-                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -257,7 +257,7 @@
                               }
                             else if($report == 'monthlyReports')
                               {
-                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -267,7 +267,7 @@
                                             ->where('YEAR(vuDate) <=',$year)
                                             ->get()
                                             ->row();
-                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -277,7 +277,7 @@
                                             ->where('YEAR(vuDate) <=',$year)
                                             ->get()
                                             ->row();
-                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -288,7 +288,7 @@
                                             ->row();
                               
                               
-                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -298,7 +298,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -308,7 +308,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -320,7 +320,7 @@
                               }
                             else if($report == 'yearlyReports')
                               {
-                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -329,7 +329,7 @@
                                             ->where('YEAR(vuDate) <',$year)
                                             ->get()
                                             ->row();
-                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $pts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -338,7 +338,7 @@
                                             ->where('YEAR(vuDate) <',$year)
                                             ->get()
                                             ->row();
-                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $pts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -347,7 +347,7 @@
                                             ->get()
                                             ->row();
                                             
-                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -356,7 +356,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -365,7 +365,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -410,7 +410,10 @@
                             }
                           else
                             {
-                            $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                            // NOTE:
+                            // We only need aggregated totals here. Selecting non-aggregated columns without GROUP BY
+                            // causes errors in MySQL when sql_mode=only_full_group_by is enabled.
+                            $tsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -418,7 +421,7 @@
                                             ->where('voucher_particular.catype','L')
                                             ->get()
                                             ->row();
-                            $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                            $ts2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -426,7 +429,7 @@
                                             ->where('voucher_particular.catype','G')
                                             ->get()
                                             ->row();
-                            $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                            $ts3ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('voucher_particular.caid',$value['matid'])
@@ -491,7 +494,7 @@
                               //var_dump($data['report']); exit();
                             if($report == 'dailyReports')
                               {
-                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -500,7 +503,7 @@
                                             ->where('vuDate <', $sdate)
                                             ->get()
                                             ->row();
-                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -510,7 +513,7 @@
                                             ->get()
                                             ->row();
                                             
-                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -520,7 +523,7 @@
                                             ->where('vuDate <=', $edate)
                                             ->get()
                                             ->row();
-                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -533,7 +536,7 @@
                               }
                             else if($report == 'monthlyReports')
                               {
-                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -543,7 +546,7 @@
                                             ->where('YEAR(vuDate) <=',$year)
                                             ->get()
                                             ->row();
-                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -554,7 +557,7 @@
                                             ->get()
                                             ->row();
                                             
-                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -564,7 +567,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -577,7 +580,7 @@
                               }
                             else if($report == 'yearlyReports')
                               {
-                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $ptssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -586,7 +589,7 @@
                                             ->where('YEAR(vuDate) <',$year)
                                             ->get()
                                             ->row();
-                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $ptss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -596,7 +599,7 @@
                                             ->get()
                                             ->row();
                                             
-                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                              $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -605,7 +608,7 @@
                                             ->where('YEAR(vuDate)',$year)
                                             ->get()
                                             ->row();
-                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                              $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -641,7 +644,7 @@
                             }
                           else
                             {
-                            $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,child_atype.caid,vaucher.vuDate")
+                            $tssta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('child_atype','child_atype.caid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -649,7 +652,7 @@
                                             ->where('voucher_particular.catype','L')
                                             ->get()
                                             ->row();
-                            $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,sub_atype.satid,vaucher.vuDate")
+                            $tss2ta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('sub_atype','sub_atype.satid = voucher_particular.caid','left')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
@@ -698,7 +701,7 @@
                               //var_dump($data['report']); exit();
                             if($report == 'dailyReports')
                               {
-                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -707,7 +710,7 @@
                                             ->get()
                                             ->row();
                                             
-                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -719,7 +722,7 @@
                               }
                             else if($report == 'monthlyReports')
                               {
-                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -735,7 +738,7 @@
                                                  ->get()
                                                  ->row();
                               
-                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -747,7 +750,7 @@
                               }
                             else if($report == 'yearlyReports')
                               {
-                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $ptcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -762,7 +765,7 @@
                                                  ->row();
                                 // echo '<pre>';print_r($opBal);
                                             
-                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                              $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -800,7 +803,7 @@
                             }
                           else
                             {
-                            $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal,vaucher.vuDate")
+                            $tcsta = $this->db->select("SUM(voucher_particular.cAmount) as ctotal,SUM(voucher_particular.dAmount) as dtotal")
                                             ->from('voucher_particular')
                                             ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                                             ->where('caid',$cvalue->caid)
@@ -987,3 +990,5 @@
           });
         });
     </script>
+
+
