@@ -49,6 +49,34 @@ public function index()
   $this->load->view('products/product',$data);
 }
 
+public function add_product_page()
+  {
+  $data['title'] = 'Add Product';
+  
+  $uwhere = array('status' => 'Active');
+  $data['category'] = $this->pm->get_data('categories',$uwhere);
+  $data['unit'] = $this->pm->get_data('sma_units',$uwhere);
+  $data['brands'] = $this->pm->get_data('brands',$uwhere);
+  
+  // Generate next product code
+  $query = $this->db->select('pid')
+                    ->from('products')
+                    ->where('compid',$_SESSION['compid'])
+                    ->limit(1)
+                    ->order_by('pid','DESC')
+                    ->get()
+                    ->row();
+  if($query){
+    $sn = $query->pid+1;
+  } else {
+    $sn = 1;
+  }
+  $pc = sprintf("%'04d",$sn);
+  $data['next_code'] = 'KKML-F-'.$pc;
+    
+  $this->load->view('products/add_product',$data);
+}
+
 public function row_product_list()
   {
   $data['title'] = 'Raw Products'; 
@@ -126,6 +154,72 @@ public function get_subcategory_data()
   $section = $this->pm->get_subcategory_data($_POST['id']);
   $someJSON = json_encode($section);
   echo $someJSON;
+}
+
+public function quick_add_brand()
+  {
+  $name = $this->input->post('name');
+  if($name){
+    $data = [
+      'compid' => $_SESSION['compid'],
+      'brand_name' => $name,
+      'regby' => $_SESSION['uid']
+    ];
+    $id = $this->pm->insert_data('brands',$data);
+    echo json_encode(['success' => true, 'id' => $id, 'name' => $name]);
+  } else {
+    echo json_encode(['success' => false, 'message' => 'Brand name required']);
+  }
+}
+
+public function quick_add_category()
+  {
+  $name = $this->input->post('name');
+  if($name){
+    $data = [
+      'compid' => $_SESSION['compid'],
+      'catName' => $name,
+      'regby' => $_SESSION['uid']
+    ];
+    $id = $this->pm->insert_data('categories',$data);
+    echo json_encode(['success' => true, 'id' => $id, 'name' => $name]);
+  } else {
+    echo json_encode(['success' => false, 'message' => 'Category name required']);
+  }
+}
+
+public function quick_add_subcategory()
+  {
+  $name = $this->input->post('name');
+  $catid = $this->input->post('catid');
+  if($name && $catid){
+    $data = [
+      'compid' => $_SESSION['compid'],
+      'catid' => $catid,
+      'scatName' => $name,
+      'regby' => $_SESSION['uid']
+    ];
+    $id = $this->pm->insert_data('sub_category',$data);
+    echo json_encode(['success' => true, 'id' => $id, 'name' => $name]);
+  } else {
+    echo json_encode(['success' => false, 'message' => 'Subcategory name and category required']);
+  }
+}
+
+public function quick_add_unit()
+  {
+  $name = $this->input->post('name');
+  if($name){
+    $data = [
+      'compid' => $_SESSION['compid'],
+      'untName' => $name,
+      'regby' => $_SESSION['uid']
+    ];
+    $id = $this->pm->insert_data('sma_units',$data);
+    echo json_encode(['success' => true, 'id' => $id, 'name' => $name]);
+  } else {
+    echo json_encode(['success' => false, 'message' => 'Unit name required']);
+  }
 }
 
 public function save_product()
@@ -220,12 +314,19 @@ public function save_product()
     else
         {
             
+  // Handle warranty period
+  $warranty_text = '';
+  if(!empty($info['warranty_value']) && !empty($info['warranty_unit'])){
+    $warranty_text = $info['warranty_value'].' '.$info['warranty_unit'];
+  }
+
   $data = [
     'compid'   => $_SESSION['compid'],
     'pCode'    => $info['pCode'],
     'pName'    => $info['pName'],
     'catid'    => $catid,
-    'scatid'    => $info['scategory'],
+    'scatid'    => isset($info['scategory']) ? $info['scategory'] : 0,
+    'brand_id' => isset($info['brand']) ? $info['brand'] : NULL,
     'untid'    => $utid,
     'pprice'   => $info['pprice'],
     //'pVat'     => $info['pvat'],
@@ -234,9 +335,10 @@ public function save_product()
     'sprice'   => $info['sprice'],
     'alertq'   => $info['alertq'],
     'showStock'   => $info['showStock'],
-    'showStockR'   => $info['showStockR'],
-    'showStockF'   => $info['showStockF'],
-    'warranty' => $info['warranty'],
+    'showStockR'   => isset($info['showStockR']) ? $info['showStockR'] : 0,
+    'showStockF'   => isset($info['showStockF']) ? $info['showStockF'] : 0,
+    'warranty' => $warranty_text,
+    'warranty_period' => $warranty_text,
     'image'    => $img,
     'regby'    => $_SESSION['uid']
         ];

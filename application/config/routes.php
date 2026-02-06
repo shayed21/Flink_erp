@@ -87,6 +87,7 @@ $route['empReport'] = 'Employee/employee_report';
 $route['empLedger'] = 'Employee/employee_ledger';
 
 $route['Product'] = 'Product';
+$route['addProduct'] = 'Product/add_product_page';
 $route['rProduct'] = 'Product/row_product_list/raw';
 $route['fProduct'] = 'Product/finish_product_list/finish';
 $route['viewProduct/(:num)'] = 'Product/view_product/$1';

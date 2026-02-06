@@ -57,7 +57,7 @@
                     <button type="button" class="btn damageProduct" data-toggle="modal" data-target=".bs-example-modal-damageProduct" style="background-color:#a700b2; color: white;"><i class="fa fa-plus"></i>&nbsp;Damage <?= $title;?></button>
                     <button type="button" class="btn btn-danger product_store" data-toggle="modal" data-target=".bs-example-modal-product_store"><i class="fa fa-plus"></i>&nbsp;Store <?= $title;?></button>
                     <?php } if($_SESSION['new_product'] == 1){ ?>
-                    <button type="button" class="btn btn-primary newProduct" data-toggle="modal" data-target=".bs-example-modal-newProduct"><i class="fa fa-plus"></i>&nbsp;New <?= $title;?></button>
+                    <a href="<?php echo base_url(); ?>addProduct" class="btn btn-primary"><i class="fa fa-plus"></i>&nbsp;New <?= $title;?></a>
                     <?php } ?>
                   </div>
                 </div>
