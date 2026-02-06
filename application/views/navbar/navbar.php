@@ -1,106 +1,128 @@
-  <style>
-    .notification-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background-color: red;
-      color: white;
-      border-radius: 50%;
-      width: 20px;
-      height: 20px;
-      font-size: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      }
-    .mt-2, .my-2 {
-      margin-top: 0rem!important;
-      }
-    .nav-pills .nav-link {
-      color: #000000;
-      }
-
-    .nav-pills .nav-link:not(.active):hover {
-      color: blue;
-      }
-    .nav-sidebar li.active a {
-      background-color: #001e91;
-      color: white;
-      }
-    .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
-      color: #fff;
-      background-color: #001e91;
-      }
-    .goog-te-gadget-simple {
-      background-color: #B9E9FC !important;
-      border-radius: 2rem;
-      }
-    #google_translate_element img{
-      /*background-color: #B9E9FC;*/
-      border-radius: 2rem;
-      }
-  </style>
-
 <body class="hold-transition sidebar-mini devflink-theme">
   <div class="wrapper">
-    <nav class="main-header navbar navbar-expand navbar-dark">
+    <!-- ═══ TOP HEADER BAR ═══ -->
+    <nav class="main-header navbar navbar-expand navbar-dark df-topbar">
+      <!-- Left: Sidebar toggle -->
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+          <a class="nav-link df-topbar-btn" data-widget="pushmenu" href="#" role="button" title="Toggle Menu"><i class="fas fa-bars"></i></a>
         </li>
       </ul>
-      <ul class="navbar-nav ml-auto" style="display:flex;justify-content:center;align-items:center;">
+
+      <!-- Right: Quick actions + user -->
+      <ul class="navbar-nav ml-auto df-topbar-right">
+
+        <!-- Calculator -->
+        <li class="nav-item">
+          <a class="nav-link df-topbar-btn" href="#" id="dfCalcToggle" title="Calculator"><i class="fas fa-calculator"></i></a>
+        </li>
+
+        <!-- Stock Alert -->
         <?php if($_SESSION['alert_report'] == 1){ ?>
         <li class="nav-item">
-          <div class="nav-link" id="alert" style="font-size: 2rem; margin-top: -20px;">
-            <a href="<?php echo base_url(); ?>lowStock" style="color: yellow;">
-              <i class="fas fa-exclamation-circle" title="Stock Alert"></i>
-              <span class="notification-badge"><?php echo $this->session->userdata('low_stock_count'); ?></span> 
-            </a>
-          </div>
-        </li>
-        <?php } ?>
-        <li class="nav-item">
-             <!--Translate Button -->
-          <div class="nav-link" id="google_translate_element" style="font-size: 3rem;"></div>
-        </li>
-        <?php if($_SESSION['possale'] == 1){ ?>
-        <li class="nav-item">
-          <a class="nav-link" href="<?php echo base_url(); ?>posSales" style="background-color: #B9E9FC; padding: 7px 10px 10px 10px; border-radius: 20px; color: black;box-shadow: 1px 1px 5px 2px #7f8183;" >
-            <i class="fa fa-th-large"></i> POS SALE
+          <a class="nav-link df-topbar-btn df-topbar-btn--alert" href="<?php echo base_url(); ?>lowStock" title="Low Stock Alert">
+            <i class="fas fa-bell"></i>
+            <?php $lsc = $this->session->userdata('low_stock_count'); if($lsc > 0){ ?>
+            <span class="df-badge"><?= $lsc; ?></span>
+            <?php } ?>
           </a>
         </li>
         <?php } ?>
+
+        <!-- POS Sale -->
+        <?php if($_SESSION['possale'] == 1){ ?>
+        <li class="nav-item">
+          <a class="nav-link df-topbar-chip" href="<?php echo base_url(); ?>posSales" title="POS Sale">
+            <i class="fa fa-th-large"></i> <span class="d-none d-md-inline">POS</span>
+          </a>
+        </li>
+        <?php } ?>
+
+        <!-- Language / Translate -->
+        <li class="nav-item">
+          <div class="nav-link df-topbar-btn df-translate-wrap" title="Language">
+            <i class="fas fa-globe" id="dfLangIcon"></i>
+            <div id="google_translate_element" class="df-translate-widget"></div>
+          </div>
+        </li>
+
+        <!-- Fullscreen -->
+        <li class="nav-item">
+          <a class="nav-link df-topbar-btn" href="#" id="dfFullscreen" title="Fullscreen"><i class="fas fa-expand"></i></a>
+        </li>
+
+        <!-- User dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link" data-toggle="dropdown" href="#"><?= $_SESSION['name'] ?>&nbsp;&nbsp;&nbsp;<i class="fas fa-angle-down"></i></a>
-          <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-            <!--<a href="<?php echo base_url(); ?>myProfile" class="dropdown-item">My Profile</a>-->
+          <a class="nav-link df-topbar-user" data-toggle="dropdown" href="#">
+            <span class="df-topbar-avatar"><i class="fas fa-user"></i></span>
+            <span class="d-none d-md-inline"><?= $_SESSION['name']; ?></span>
+            <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;opacity:.6;"></i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right df-dropdown">
+            <div class="df-dropdown-header">
+              <strong><?= $_SESSION['name']; ?></strong>
+              <small><?= isset($_SESSION['compname']) ? $_SESSION['compname'] : ''; ?></small>
+            </div>
+            <div class="dropdown-divider"></div>
             <?php if($_SESSION['comprofile'] == 1){ ?>
-            <div class="dropdown-divider"></div>
-            <a href="<?php echo base_url(); ?>comProfile" class="dropdown-item">Company Profile</a>
+            <a href="<?php echo base_url(); ?>comProfile" class="dropdown-item"><i class="fas fa-building"></i> Company Profile</a>
             <?php } ?>
+            <a href="<?php echo base_url(); ?>aSetting" class="dropdown-item"><i class="fas fa-key"></i> Change Password</a>
             <div class="dropdown-divider"></div>
-            <a href="<?php echo base_url(); ?>aSetting" class="dropdown-item">Change Password</a>
-            <div class="dropdown-divider"></div>
-            <a href="<?php echo base_url(); ?>Login/logout" class="dropdown-item">Logout</a>
+            <a href="<?php echo base_url(); ?>Login/logout" class="dropdown-item df-dropdown-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
           </div>
         </li>
       </ul>
     </nav>
+
+    <!-- ═══ SIDEBAR ═══ -->
     <aside class="main-sidebar elevation-4">
       <a href="<?php echo base_url(); ?>Dashboard" class="brand-link">
-      <?php $company = $this->pm->company_details(); ?>
-      <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Logo" class="brand-image" style="margin-left: 0px; opacity: .8">
-      
-      <!--<span class="brand-text font-weight-light"><?= $_SESSION['compname'] ?></span>-->
+        <?php $company = $this->pm->company_details(); ?>
+        <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Logo" class="brand-image" style="opacity:.9;">
       </a>
-      <hr style="margin-top: 2rem !important;">
       <div class="sidebar">
-        <!--<div class="mt-3 mb-3" style="text-align: center;">-->
-        <!--  <a href="<?php echo base_url(); ?>posSales" style="background-color: #fff; padding: 10px; border-radius: 20px; color: #000;" ><i class="fa fa-plus"></i> POS SALE</a>-->
-        <!--</div>-->
-
         <?php $this->load->view('sidebar/sidebar'); ?>
-
       </div>
     </aside>
+
+<!-- ═══ CALCULATOR POPUP ═══ -->
+<div id="dfCalcModal" class="df-calc-overlay" style="display:none;">
+  <div class="df-calc-box">
+    <div class="df-calc-head">
+      <span>Calculator</span>
+      <button type="button" id="dfCalcClose" class="df-calc-close">&times;</button>
+    </div>
+    <input type="text" id="dfCalcDisplay" class="df-calc-display" readonly>
+    <div class="df-calc-keys">
+      <button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="/" class="df-calc-op">&divide;</button>
+      <button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="*" class="df-calc-op">&times;</button>
+      <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="-" class="df-calc-op">&minus;</button>
+      <button data-v="0">0</button><button data-v=".">.</button><button data-v="=" class="df-calc-eq">=</button><button data-v="+" class="df-calc-op">+</button>
+      <button data-v="C" class="df-calc-clear" style="grid-column:span 4;">Clear</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  // Calculator
+  var d=document.getElementById('dfCalcDisplay'),expr='';
+  document.getElementById('dfCalcToggle').addEventListener('click',function(e){e.preventDefault();document.getElementById('dfCalcModal').style.display='flex';d.value='';expr='';});
+  document.getElementById('dfCalcClose').addEventListener('click',function(){document.getElementById('dfCalcModal').style.display='none';});
+  document.getElementById('dfCalcModal').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+  document.querySelectorAll('.df-calc-keys button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=this.getAttribute('data-v');
+      if(v==='C'){expr='';d.value='';}
+      else if(v==='='){try{d.value=eval(expr)||'';}catch(e){d.value='Error';}expr=d.value.toString();}
+      else{expr+=v;d.value=expr;}
+    });
+  });
+  // Fullscreen
+  document.getElementById('dfFullscreen').addEventListener('click',function(e){
+    e.preventDefault();
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}
+  });
+});
+</script>
