@@ -19,6 +19,9 @@ public function index()
   {
   $data['title'] = 'Dashboard';
 
+  // Always show the latest company info (do not rely only on session)
+  $data['company'] = $this->pm->company_details();
+
   $data['sale'] = $this->pm->today_sales_amount();
   $data['purchase'] = $this->pm->today_purchases_amount();
   $data['voucher'] = $this->pm->today_cvoucher_amount();
@@ -212,6 +215,13 @@ public function save_company_profile()
         <h4><i class="icon fa fa-check"></i> Company Profile Setting Successfully !</h4>
         </div>'
             ];
+
+    // Keep session company name in sync after update
+    if (isset($info['com_name']) && $info['com_name'] !== '')
+      {
+      $this->session->set_userdata(['compname' => $info['com_name']]);
+      $_SESSION['compname'] = $info['com_name'];
+      }
     }
   else
     {

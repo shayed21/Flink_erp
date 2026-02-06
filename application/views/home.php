@@ -35,7 +35,9 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px;">
                   <div>
                     <div class="text-muted" style="font-size:13px;">Welcome back</div>
-                    <div style="font-size:20px;font-weight:800;"><?php echo $_SESSION['compname']; ?></div>
+                    <div style="font-size:20px;font-weight:800;">
+                      <?php echo isset($company->com_name) ? $company->com_name : $_SESSION['compname']; ?>
+                    </div>
                   </div>
                   <div class="text-muted" style="font-size:13px;">
                     <?php echo date('l, d M Y'); ?>
