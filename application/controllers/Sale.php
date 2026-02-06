@@ -379,12 +379,14 @@ public function view_invoice($id)
 
   $pfield = array(
     'sale_product' => 'sale_product.*',
-    'products' => 'products.pName,products.pCode,products.warranty',
-    'sma_units' => 'sma_units.untName'
+    'products' => 'products.pName,products.pCode,products.warranty,products.warranty_period',
+    'sma_units' => 'sma_units.untName',
+    'brands' => 'brands.brand_name'
             );
   $pjoin = array(
     'products' => 'products.pid = sale_product.pid',
-    'sma_units' => 'sma_units.untid = products.untid'
+    'sma_units' => 'sma_units.untid = products.untid',
+    'brands' => 'brands.brand_id = products.brand_id'
             );
 
   $data['salesp'] = $this->pm->get_data('sale_product',$where,$pfield,$pjoin,$other);

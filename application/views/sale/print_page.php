@@ -200,6 +200,7 @@
                             <tr>
                               <th style="width: 5%"><h5><b>SN</b></h5></th>
                               <th><h5><b>PRODUCTS</b></h5></th>
+                              <th><h5><b>BRAND</b></h5></th>
                               <th style="width: 8%" ><h5><b>QUANTITY</b></h5></th>
                               <th style="width: 7%" ><h5><b>MRP</b></h5></th>
                               <th style="width: 13%" ><h5><b>SUB TOTAL</b></h5></th>
@@ -218,6 +219,7 @@
                             <tr <?php if($i == 20 || $i == 40 || $i == 60){ ?>style="page-break-after: always;"<?php } ?>>
                               <td><h5><b><?php echo $i; ?></b></h5></td>
                               <td><h5><b><?php echo $value['pName']; ?></b></h5></td>
+                              <td><h5><b><?php echo isset($value['brand_name']) && $value['brand_name'] ? $value['brand_name'] : '-'; ?></b></h5></td>
                               <td><h5><b><?php echo round($value['quantity']); $tq += $value['quantity']; ?> <?php if($value['untName']){ echo $value['untName'];} else { echo $value['sUnit']; } ?></b></h5></td>
                               <td><h5><b><?php echo number_format($value['sprice'], 2); ?></b></h5></td>
                               <td><h5><b><?php echo number_format($value['sprice'] * $value['quantity'], 2); ?></b></h5></td>
@@ -228,17 +230,17 @@
                           </tbody>
                           <tbody>
                             <tr>
-                              <td colspan="6" class="text-right" ><h5><b>Sub Total :</b></h5></td>
+                              <td colspan="7" class="text-right" ><h5><b>Sub Total :</b></h5></td>
                               <td class="text-right"><h5><b><?php echo number_format($stotal, 2); ?></b></h5></td>
                             </tr>
                             <?php if($prints['disAmount'] > 0 || $prints['discount'] > 0) { ?>
                             <tr>
-                              <td colspan="6" class="text-right"><h5><b>Regular Discount</b></h5></td>
+                              <td colspan="7" class="text-right"><h5><b>Regular Discount</b></h5></td>
                               <td class="text-right"><h5><b><?php echo number_format($prints['disAmount'], 2); ?></b></h5></td>
                             </tr>
                             <?php } if($prints['sdisAmount'] > 0 || $prints['sdiscount'] > 0) { ?>
                             <tr>
-                              <td colspan="6" class="text-right"><h5><b>Special Discount</b></h5></td>
+                              <td colspan="7" class="text-right"><h5><b>Special Discount</b></h5></td>
                               <td class="text-right">
                                   <h5><?php 
                                     if($prints['sdisAmount'] > 0){
@@ -253,25 +255,25 @@
                             </tr>
                             <?php } if($prints['delivery'] > 0) { ?>
                             <tr>
-                              <td colspan="6" class="text-right"><h5><b>Delivery Charge</b></h5></td>
+                              <td colspan="7" class="text-right"><h5><b>Delivery Charge</b></h5></td>
                               <td class="text-right"><h5><b><?php echo number_format($prints['delivery'], 2); ?></b></h5></td>
                             </tr>
                             <?php } ?>
                             <tr>
-                              <td colspan="6" class="text-right" ><h5><b>Grand Total :</b></h5></td>
+                              <td colspan="7" class="text-right" ><h5><b>Grand Total :</b></h5></td>
                               <td class="text-right"><h5><b><?php echo number_format(round($prints['tAmount']), 2); ?></b></h5></td>
                             </tr>
                             <tr style="text-align: center;">
                               <?php $twa = round(abs($prints['tAmount'])); ?>
-                              <td colspan="7"><h5><b>( In Words&nbsp;&nbsp;:&nbsp;&nbsp;<?php echo convertNumber($twa); ?> )</b></h5></td>
+                              <td colspan="8"><h5><b>( In Words&nbsp;&nbsp;:&nbsp;&nbsp;<?php echo convertNumber($twa); ?> )</b></h5></td>
                             </tr>
                           </tbody>
                           <tbody>
                             <tr>
-                              <td colspan="7" ><h5><b>Note / Remarks : </b></h5></td>
+                              <td colspan="8" ><h5><b>Note / Remarks : </b></h5></td>
                             </tr>
                             <tr>
-                              <td colspan="7" ><h6><b><?php echo $prints['note']; ?></b></h6></td>
+                              <td colspan="8" ><h6><b><?php echo $prints['note']; ?></b></h6></td>
                             </tr>
                           </tbody>
                         </table>

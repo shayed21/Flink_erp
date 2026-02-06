@@ -27,7 +27,9 @@ services:
       TZ: Asia/Dhaka
     volumes:
       - db_data:/var/lib/mysql
-      - ./inflames_demo_erp.sql:/docker-entrypoint-initdb.d/inflames_demo_erp.sql:ro
+      - ./inflames_demo_erp.sql:/docker-entrypoint-initdb.d/01_inflames_demo_erp.sql:ro
+      - ./database_updates_brands.sql:/docker-entrypoint-initdb.d/02_brands.sql:ro
+      - ./database_updates_warranty_service.sql:/docker-entrypoint-initdb.d/03_warranty_service.sql:ro
 
 volumes:
   db_data:

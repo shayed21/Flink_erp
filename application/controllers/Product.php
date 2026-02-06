@@ -28,12 +28,14 @@ public function index()
     'products'   => 'products.*',
     'categories' => 'categories.catName',
     'sub_category' => 'sub_category.scatName',
-    'sma_units'  => 'sma_units.untName'
+    'sma_units'  => 'sma_units.untName',
+    'brands'     => 'brands.brand_name'
         );
   $join = array(
     'categories' => 'categories.catid = products.catid',
     'sub_category' => 'sub_category.scatid = products.scatid',
-    'sma_units'  => 'sma_units.untid = products.untid'
+    'sma_units'  => 'sma_units.untid = products.untid',
+    'brands'     => 'brands.brand_id = products.brand_id'
         );
 
   $data['product'] = $this->pm->get_data('products',false,$field,$join,$other);
@@ -93,12 +95,14 @@ public function row_product_list()
     'products'   => 'products.*',
     'categories' => 'categories.catName',
     'sub_category' => 'sub_category.scatName',
-    'sma_units'  => 'sma_units.untName'
+    'sma_units'  => 'sma_units.untName',
+    'brands'     => 'brands.brand_name'
         );
   $join = array(
     'categories' => 'categories.catid = products.catid',
     'sub_category' => 'sub_category.scatid = products.scatid',
-    'sma_units'  => 'sma_units.untid = products.untid'
+    'sma_units'  => 'sma_units.untid = products.untid',
+    'brands'     => 'brands.brand_id = products.brand_id'
         );
 
   $data['product'] = $this->pm->get_data('products',$where,$field,$join,$other);
@@ -129,12 +133,14 @@ public function finish_product_list()
     'products'   => 'products.*',
     'categories' => 'categories.catName',
     'sub_category' => 'sub_category.scatName',
-    'sma_units'  => 'sma_units.untName'
+    'sma_units'  => 'sma_units.untName',
+    'brands'     => 'brands.brand_name'
         );
   $join = array(
     'categories' => 'categories.catid = products.catid',
     'sub_category' => 'sub_category.scatid = products.scatid',
-    'sma_units'  => 'sma_units.untid = products.untid'
+    'sma_units'  => 'sma_units.untid = products.untid',
+    'brands'     => 'brands.brand_id = products.brand_id'
         );
 
   $data['product'] = $this->pm->get_data('products',$where,$field,$join,$other);

@@ -194,6 +194,17 @@ $route['editRManufacturer/(:num)'] = 'R_manufacturer/edit_manufacturer/$1';
 
 $route['service'] = 'Service/index';
 
+// Warranty Management
+$route['warrantyList'] = 'Warranty/index';
+$route['checkWarranty'] = 'Warranty/check_warranty';
+$route['newWarranty'] = 'Warranty/new_claim';
+$route['viewWarranty/(:num)'] = 'Warranty/view_claim/$1';
+
+// Service Orders
+$route['serviceList'] = 'Serviceorder/index';
+$route['newServiceOrder'] = 'Serviceorder/new_service';
+$route['viewService/(:num)'] = 'Serviceorder/view_service/$1';
+
 $route['leaveDays'] = 'Hradmin/leave_days_setup';
 $route['lApply'] = 'Hradmin/user_leave_application';
 $route['viewLeave/(:num)'] = 'Hradmin/view_user_leave/$1';

@@ -71,7 +71,56 @@
           
         </ul>
       </li>
-      <?php } if($_SESSION['requisition'] == 1){ ?>
+      <?php } ?>
+      <!-- Warranty Management -->
+      <li class="nav-item">
+        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/warrantyList' || $_SERVER['REQUEST_URI'] == '/checkWarranty' || $_SERVER['REQUEST_URI'] == '/newWarranty'){ ?> active menu-open<?php } ?>">
+          <i class="nav-icon fas fa-shield-alt"></i>
+          <p> Warranty <i class="fas fa-angle-left right"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>warrantyList" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/warrantyList'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>All Claims</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>checkWarranty" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/checkWarranty'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Check Warranty</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>newWarranty" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/newWarranty'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>New Claim</p>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <!-- Service Center -->
+      <li class="nav-item">
+        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/serviceList' || $_SERVER['REQUEST_URI'] == '/newServiceOrder'){ ?> active menu-open<?php } ?>">
+          <i class="nav-icon fas fa-tools"></i>
+          <p> Service Center <i class="fas fa-angle-left right"></i></p>
+        </a>
+        <ul class="nav nav-treeview">
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>serviceList" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/serviceList'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>All Service Orders</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>newServiceOrder" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/newServiceOrder'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>New Service Order</p>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <?php if($_SESSION['requisition'] == 1){ ?>
       <li class="nav-item">
         <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/Requisition'){ ?> active menu-open<?php } ?>">
           <i class="nav-icon fas fa-warehouse"></i>

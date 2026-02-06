@@ -70,6 +70,7 @@
                       <!--<th style="width: 5%;">#SN.</th>-->
                       <th>Code</th>
                       <th>Name</th>
+                      <th>Brand</th>
                       <th>Category</th>
                       <th>Sub-Category</th>
                       <th>Unit</th>
@@ -112,6 +113,7 @@
                       <!--<td><?php echo $i; ?></td>-->
                       <td style="width:15%;"><?php echo $value['pCode']; ?></td>
                       <td><?php echo $value['pName']; ?></td>
+                      <td><?php echo isset($value['brand_name']) ? $value['brand_name'] : '-'; ?></td>
                       <td><?php echo $value['catName']; ?></td>
                       <td><?php echo $value['scatName']; ?></td>
                       <td><?php echo $value['untName']; ?></td>
