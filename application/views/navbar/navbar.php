@@ -1,5 +1,6 @@
 <body class="hold-transition sidebar-mini devflink-theme">
   <div class="wrapper">
+    <?php $company = $this->pm->company_details(); ?>
     <!-- ═══ TOP HEADER BAR ═══ -->
     <nav class="main-header navbar navbar-expand navbar-dark df-topbar">
       <!-- Left: Sidebar toggle -->
@@ -61,7 +62,7 @@
           <div class="dropdown-menu dropdown-menu-right df-dropdown">
             <div class="df-dropdown-header">
               <strong><?= $_SESSION['name']; ?></strong>
-              <small><?= isset($_SESSION['compname']) ? $_SESSION['compname'] : ''; ?></small>
+              <small><?= ($company && !empty($company->com_name)) ? $company->com_name : (isset($_SESSION['compname']) ? $_SESSION['compname'] : ''); ?></small>
             </div>
             <div class="dropdown-divider"></div>
             <?php if($_SESSION['comprofile'] == 1){ ?>
@@ -78,7 +79,6 @@
     <!-- ═══ SIDEBAR ═══ -->
     <aside class="main-sidebar elevation-4">
       <a href="<?php echo base_url(); ?>Dashboard" class="brand-link">
-        <?php $company = $this->pm->company_details(); ?>
         <?php if($company && !empty($company->com_logo)){ ?>
           <img src="<?php echo base_url().'upload/company/'.$company->com_logo; ?>" alt="Company Logo" class="brand-image df-brand-logo">
         <?php } else { ?>

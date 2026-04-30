@@ -103,6 +103,13 @@ abstract class CI_DB_driver {
 	public $subdriver;
 
 	/**
+	 * Failover
+	 *
+	 * @var	array
+	 */
+	public $failover = array();
+
+	/**
 	 * Table prefix
 	 *
 	 * @var	string

@@ -5,11 +5,11 @@
     <section class="content-header">
       <div class="container-fluid">
         <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1>Staff / Employee Payments</h1>
+          <div class="col-sm-6 payroll-header">
+            <h1>New Staff / Employee Payment</h1>
           </div>
           <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            <ol class="breadcrumb float-sm-right payroll-breadcrumb">
               <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>Dashboard">Dashboard</a></li>
               <li class="breadcrumb-item active">Staff / Employee Payments</li>
             </ol>
@@ -22,14 +22,14 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-12 col-sm-12 col-12">
-            <div class="card">
+            <div class="card payroll-card card-outline card-primary">
               <div class="card-header">
                 <h3 class="card-title">Staff / Employee Payment Information</h3>
               </div>
 
               <div class="card-body">
                 <form action="<?php echo base_url('Employee_payment/save_employee_payment'); ?>" method="POST">
-                  <div class="row">
+                  <div class="form-row">
                     <div class="form-group col-md-4 col-sm-4 col-12">
                       <label>Select Employee *</label>
                       <select class="form-control select2" name="employee" id="employee" >
@@ -70,7 +70,8 @@
                   </div>
 
                   <div class="col-md-12 col-sm-12 col-xs-12" style="margin-top:20px" >
-                    <table id="empdata" class="table table-bordered table-striped" style="overflow-x: auto;" >
+                    <div class="table-responsive payroll-responsive">
+                    <table id="empdata" class="table table-striped payroll-table" style="overflow-x: auto;" >
                       <thead>
                         <tr style="background: #000; color: #fff;">
                           <!--<th><input type="checkbox" id="select-all" ></th>-->
@@ -96,7 +97,7 @@
                       
                       </tbody>
                     </table>
-                  </div>
+                    </div>
 
                   <div class="row" style="margin-top:20px" >
                     <!--<div class="form-group col-md-4 col-sm-6 col-xs-12">-->
@@ -129,8 +130,8 @@
                     </div>
                   </div>
                   <div class="form-group col-md-12 col-sm-12 col-xs-12" style="margin-top:20px; text-align: center;" >
-                    <button type="submit" class="btn btn-primary"><i class="fa fa-save" ></i> Submit</button>
-                    <a href="<?php echo site_url('empPayment')?>" class="btn btn-danger" ><i class="fa fa-arrow-left" ></i> Back</a>
+                    <button type="submit" class="btn btn-payroll btn-lg"><i class="fa fa-save" ></i> Submit</button>
+                    <a href="<?php echo site_url('empPayment')?>" class="btn btn-secondary btn-lg" ><i class="fa fa-arrow-left" ></i> Back</a>
                   </div>
                 </form>
               </div>

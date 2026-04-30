@@ -5,11 +5,11 @@
     <section class="content-header">
       <div class="container-fluid">
         <div class="row mb-2">
-          <div class="col-sm-6">
+          <div class="col-sm-6 payroll-header">
             <h1>Staff / Employee Payments</h1>
           </div>
           <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            <ol class="breadcrumb float-sm-right payroll-breadcrumb">
               <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>Dashboard">Dashboard</a></li>
               <li class="breadcrumb-item active">Staff / Employee Payments</li>
             </ol>
@@ -30,16 +30,17 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-12 col-sm-12 col-12">
-            <div class="card">
+            <div class="card payroll-card card-outline card-primary">
               <div class="card-header">
                 <h3 class="card-title">Staff / Employee Payment Lists</h3>
                 <?php if($_SESSION['new_payment'] == 1){ ?>
-                <a href="<?php echo site_url('nempPayment') ?>" class="btn btn-primary" style="float: right" ><i class="fa fa-plus"></i> New Payment</a>
+                <a href="<?php echo site_url('nempPayment') ?>" class="btn btn-payroll float-right"><i class="fa fa-plus"></i> New Payment</a>
                 <?php } ?>
               </div>
 
               <div class="card-body">
-                <table id="example" class="table table-bordered table-hover" style="width: 100%;">
+                <div class="table-responsive payroll-responsive">
+                <table id="example" class="table table-striped table-hover payroll-table">
                   <thead>
                     <tr>
                       <th>SN</th>
@@ -129,8 +130,8 @@
                     <?php } ?> 
                   </tbody>
                 </table>
+                </div>
               </div>
-            </div>
           </div>
         </div>
       </div>

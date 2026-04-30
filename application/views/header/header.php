@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title><?php echo $title; ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" type="image/x-icon" href="<?php echo base_url(); ?>assets/dist/img/favicon.jpg">
+    <link rel="shortcut icon" type="image/png" href="<?php echo base_url('assets/assets/images/DevFlink-Logo-V3.png'); ?>">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/plugins/fontawesome-free/fontawesome6/all.min.css">
     <!-- Ionicons -->
@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/adminlte.min.css">
     <!-- DevFlink Theme -->
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/devflink-app.css">
+    <!-- Payroll module custom styles -->
+    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/payroll.css">
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Select2 -->

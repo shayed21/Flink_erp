@@ -17,6 +17,29 @@
         background:blue;
         color:white;
     }
+    #example.df-product-table th,
+    #example.df-product-table td {
+      padding: 0.35rem 0.45rem !important;
+      vertical-align: middle;
+      line-height: 1.2;
+      font-size: 12px;
+    }
+    #example.df-product-table thead th {
+      white-space: nowrap;
+    }
+    .df-dot-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .df-product-action-menu .dropdown-item {
+      font-size: 12px;
+      padding: 0.35rem 0.75rem;
+    }
  </style>
   <div class="content-wrapper">
     <section class="content-header">
@@ -64,7 +87,7 @@
               </div>
 
               <div class="card-body">
-                <table id="example" class="table table-responsive table-bordered" >
+                <table id="example" class="table table-responsive table-bordered table-sm df-product-table" >
                   <thead>
                     <tr>
                       <!--<th style="width: 5%;">#SN.</th>-->
@@ -81,7 +104,7 @@
                       <th>Showroom</th>
                       <th>Store</th>
                       <th>Total Stock</th>
-                      <th style="width: 10%;">Action</th> 
+                      <th style="width: 6%;">Action</th> 
                     </tr>
                   </thead>
                   <tbody>
@@ -124,15 +147,28 @@
                       <td><?php echo $value['showStock']; ?></td>
                       <td><?php echo ($value['showStockR'] > 0)?$value['showStockR']:$value['showStockF']; ?></td>
                       <td><?php echo $st; ?> / <?php echo $dst; ?></td>
-                      <td>
-                        <div class="df-actions">
-                          <a class="df-action df-action--view" href="<?php echo site_url().'viewProduct/'.$value['pid']; ?>" title="View"><i class="fa fa-eye"></i></a>
-                          <?php if($_SESSION['edit_product'] == 1){ ?>
-                          <a class="df-action df-action--edit" href="<?php echo site_url().'editProduct/'.$value['pid']; ?>" title="Edit"><i class="fa fa-edit"></i></a>
-                          <?php } if($_SESSION['delete_product'] == 1){ ?>
-                          <a class="df-action df-action--delete" href="<?php echo site_url('Product/delete_products').'/'.$value['pid']; ?>" onclick="return confirm('Are you sure you want to Delete this Product ?');" title="Delete"><i class="fa fa-trash"></i></a>
-                          <a class="df-action df-action--barcode" href="<?php echo site_url().'pBarcode/'.$value['pid']; ?>" title="Barcode"><i class="fa fa-barcode"></i></a>
-                          <?php } ?>
+                      <td class="text-center">
+                        <div class="dropdown">
+                          <button class="btn btn-outline-secondary btn-sm df-dot-btn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Actions">
+                            <i class="fas fa-ellipsis-v"></i>
+                          </button>
+                          <div class="dropdown-menu dropdown-menu-right df-product-action-menu">
+                            <a class="dropdown-item" href="<?php echo site_url().'viewProduct/'.$value['pid']; ?>">
+                              <i class="fa fa-eye mr-1"></i> View
+                            </a>
+                            <?php if($_SESSION['edit_product'] == 1){ ?>
+                            <a class="dropdown-item" href="<?php echo site_url().'editProduct/'.$value['pid']; ?>">
+                              <i class="fa fa-edit mr-1"></i> Edit
+                            </a>
+                            <?php } if($_SESSION['delete_product'] == 1){ ?>
+                            <a class="dropdown-item" href="<?php echo site_url('Product/delete_products').'/'.$value['pid']; ?>" onclick="return confirm('Are you sure you want to Delete this Product ?');">
+                              <i class="fa fa-trash mr-1"></i> Delete
+                            </a>
+                            <a class="dropdown-item" href="<?php echo site_url().'pBarcode/'.$value['pid']; ?>">
+                              <i class="fa fa-barcode mr-1"></i> Barcode
+                            </a>
+                            <?php } ?>
+                          </div>
                         </div>
                       </td>
                     </tr>   

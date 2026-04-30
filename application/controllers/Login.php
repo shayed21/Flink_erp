@@ -4,6 +4,13 @@ if(!defined('BASEPATH'))
 
 class Login extends CI_Controller {
 
+	/**
+	 * UTF-8 object
+	 *
+	 * @var	object
+	 */
+	public $utf8;
+
 public function __construct()
   {
   parent::__construct();

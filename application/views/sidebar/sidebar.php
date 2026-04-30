@@ -8,7 +8,7 @@
       </li>
       <?php if($_SESSION['inventory'] == 1){ ?>
       <li class="nav-item">
-        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/Product' || $_SERVER['REQUEST_URI'] == '/rProduct' || $_SERVER['REQUEST_URI'] == '/fProduct' || $_SERVER['REQUEST_URI'] == '/service' || $_SERVER['REQUEST_URI'] == '/Purchase' || $_SERVER['REQUEST_URI'] == '/Sale' || $_SERVER['REQUEST_URI'] == '/Return' || $_SERVER['REQUEST_URI'] == '/pReturn' || $_SERVER['REQUEST_URI'] == '/Quotation' || $_SERVER['REQUEST_URI'] == '/fRequisition'){ ?> active menu-open<?php } ?>">
+        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/Product' || $_SERVER['REQUEST_URI'] == '/rProduct' || $_SERVER['REQUEST_URI'] == '/fProduct' || $_SERVER['REQUEST_URI'] == '/service' || $_SERVER['REQUEST_URI'] == '/Purchase' || $_SERVER['REQUEST_URI'] == '/Sale' || $_SERVER['REQUEST_URI'] == '/SalesQuotation' || strpos($_SERVER['REQUEST_URI'], 'SalesQuotation') !== false || $_SERVER['REQUEST_URI'] == '/Return' || $_SERVER['REQUEST_URI'] == '/pReturn' || $_SERVER['REQUEST_URI'] == '/Quotation' || $_SERVER['REQUEST_URI'] == '/fRequisition'){ ?> active menu-open<?php } ?>">
           <i class="nav-icon fas fa-warehouse"></i>
           <p> Inventory <i class="fas fa-angle-left right"></i></p>
         </a>
@@ -51,6 +51,12 @@
             <a href="<?php echo base_url(); ?>Sale" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/Sale'){ ?> active <?php } ?>">
               <i class="far fa-circle nav-icon"></i>
               <p> Sales</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>SalesQuotation" class="nav-link <?php if(strpos($_SERVER['REQUEST_URI'], 'SalesQuotation') !== false || strpos($_SERVER['REQUEST_URI'], 'Quotation') !== false){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p> Sales Quotations</p>
             </a>
           </li>
           <?php } if($_SESSION['sreturn'] == 1){ ?>
@@ -372,30 +378,50 @@
       </li>
       <?php } if($_SESSION['payroll'] == 1){ ?>
       <li class="nav-item">
-        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empAttend' || $_SERVER['REQUEST_URI'] == '/leaveDays' || $_SERVER['REQUEST_URI'] == '/lApply' || $_SERVER['REQUEST_URI'] == '/lApplylist' || $_SERVER['REQUEST_URI'] == '/fBonus' || $_SERVER['REQUEST_URI'] == '/pBonus' || $_SERVER['REQUEST_URI'] == '/workDays' || $_SERVER['REQUEST_URI'] == '/offTime'){ ?> active <?php } ?>">
+        <a href="#" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/payroll' || $_SERVER['REQUEST_URI'] == '/sStructure' || $_SERVER['REQUEST_URI'] == '/empPayment' || $_SERVER['REQUEST_URI'] == '/nempPayment' || $_SERVER['REQUEST_URI'] == '/emppReport' || $_SERVER['REQUEST_URI'] == '/empAttend' || $_SERVER['REQUEST_URI'] == '/newempAttend' || $_SERVER['REQUEST_URI'] == '/empAttendMachine' || $_SERVER['REQUEST_URI'] == '/empAReport' || $_SERVER['REQUEST_URI'] == '/leaveDays' || $_SERVER['REQUEST_URI'] == '/lApply' || $_SERVER['REQUEST_URI'] == '/lApplylist' || $_SERVER['REQUEST_URI'] == '/fBonus' || $_SERVER['REQUEST_URI'] == '/pBonus' || $_SERVER['REQUEST_URI'] == '/workDays' || $_SERVER['REQUEST_URI'] == '/offTime'){ ?> active <?php } ?>">
           <i class=" nav-icon fas fa-money-bill-alt"></i>
           <p> Payroll <i class="fas fa-angle-left right"></i></p>
         </a>
         <ul class="nav nav-treeview">
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>payroll" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/payroll'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
           <?php if($_SESSION['salarystructure'] == 1){ ?>
           <li class="nav-item">
-            <a href="<?php echo base_url(); ?>sStructure" class="nav-link">
+            <a href="<?php echo base_url(); ?>sStructure" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/sStructure'){ ?> active <?php } ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Salary Structure</p>
             </a>
           </li>
           <?php } if($_SESSION['emp_payment'] == 1){ ?>
           <li class="nav-item">
-            <a href="<?php echo base_url(); ?>empPayment" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empPayment'){ ?> active <?php } ?>">
+            <a href="<?php echo base_url(); ?>empPayment" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empPayment' || $_SERVER['REQUEST_URI'] == '/nempPayment'){ ?> active <?php } ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Employee Payment</p>
             </a>
           </li>
+          <?php } if($_SESSION['emp_pay_report'] == 1){ ?>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>emppReport" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/emppReport'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Payment Report</p>
+            </a>
+          </li>
           <?php } if($_SESSION['emp_attendance'] == 1){ ?>
           <li class="nav-item">
-            <a href="<?php echo base_url(); ?>empAttend" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empAttend'){ ?> active <?php } ?>">
+            <a href="<?php echo base_url(); ?>empAttend" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empAttend' || $_SERVER['REQUEST_URI'] == '/newempAttend' || $_SERVER['REQUEST_URI'] == '/empAttendMachine'){ ?> active <?php } ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Employee Attendance</p>
+            </a>
+          </li>
+          <?php } if($_SESSION['attendance_report'] == 1){ ?>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>empAReport" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/empAReport'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Attendance Report</p>
             </a>
           </li>
           <?php } if($_SESSION['leave_day'] == 1){ ?>
@@ -420,33 +446,33 @@
             </a>
           </li>
           <?php } if($_SESSION['festival_bonus'] == 1){ ?>
-          <!--<li class="nav-item">-->
-          <!--  <a href="<?php echo base_url(); ?>fBonus" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/fBonus'){ ?> active <?php } ?>">-->
-          <!--    <i class="far fa-circle nav-icon"></i>-->
-          <!--    <p>Festival Bonus Setup</p>-->
-          <!--  </a>-->
-          <!--</li>-->
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>fBonus" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/fBonus'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Festival Bonus</p>
+            </a>
+          </li>
           <?php } if($_SESSION['performance_bonus'] == 1){ ?>
-          <!--<li class="nav-item">-->
-          <!--  <a href="<?php echo base_url(); ?>pBonus" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/pBonus'){ ?> active <?php } ?>">-->
-          <!--    <i class="far fa-circle nav-icon"></i>-->
-          <!--    <p>Performance Bonus Setup</p>-->
-          <!--  </a>-->
-          <!--</li>-->
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>pBonus" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/pBonus'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Performance Bonus</p>
+            </a>
+          </li>
           <?php } if($_SESSION['working_day'] == 1){ ?>
-          <!--<li class="nav-item">-->
-          <!--  <a href="<?php echo base_url(); ?>workDays" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/workDays'){ ?> active <?php } ?>">-->
-          <!--    <i class="far fa-circle nav-icon"></i>-->
-          <!--    <p>Working Days Setup</p>-->
-          <!--  </a>-->
-          <!--</li>-->
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>workDays" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/workDays'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Working Days</p>
+            </a>
+          </li>
           <?php } if($_SESSION['office_time'] == 1){ ?>
-          <!--<li class="nav-item">-->
-          <!--  <a href="<?php echo base_url(); ?>offTime" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/offTime'){ ?> active <?php } ?>">-->
-          <!--    <i class="far fa-circle nav-icon"></i>-->
-          <!--    <p>Office Time Setup</p>-->
-          <!--  </a>-->
-          <!--</li>-->
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>offTime" class="nav-link <?php if($_SERVER['REQUEST_URI'] == '/offTime'){ ?> active <?php } ?>">
+              <i class="far fa-circle nav-icon"></i>
+              <p>Office Time</p>
+            </a>
+          </li>
           <?php } ?>
         </ul>
       </li>

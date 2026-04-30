@@ -74,6 +74,13 @@ class CI_URI {
 	public $segments = array();
 
 	/**
+	 * Config object (for PHP 8.2+ compatibility)
+	 *
+	 * @var	object
+	 */
+	public $config;
+
+	/**
 	 * List of routed URI segments
 	 *
 	 * Starts at 1 instead of 0.

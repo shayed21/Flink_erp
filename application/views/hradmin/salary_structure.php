@@ -5,11 +5,11 @@
     <section class="content-header">
       <div class="container">
         <div class="row mb-2">
-          <div class="col-sm-6">
+          <div class="col-sm-6 payroll-header">
             <h1>Salary Structure Setup</h1>
           </div>
           <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            <ol class="breadcrumb float-sm-right payroll-breadcrumb">
               <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>Dashboard">Dashboard</a></li>
               <li class="breadcrumb-item active">Salary Structure Setup</li>
             </ol>
@@ -30,78 +30,69 @@
       <div class="container">
         <div class="row">
           <div class="col-md-12 col-sm-12 col-12">
-            <div class="card">
+            <div class="card payroll-card card-outline card-primary">
               <div class="card-header">
-                <h3 class="card-title">Salary Structure Infromation</h3>
+                <h3 class="card-title">Salary Structure Information</h3>
               </div>
               <div class="card-body">
               <form method="POST" action="<?php echo site_url("Hradmin/save_salary_structure") ?>" onsubmit="updateChart(); return true;">
                 <div class="row">
-                <div class="col-md-7 col-sm-7 col-7">
+                <div class="col-md-7 col-sm-7 col-12">
                   <div id="chart-data">
-                  <div class="row">
-                    <div class="col-md-3 col-sm-3 col-3 text-right">
-                      <label>Basic Salary %</label>
+                  <div class="form-row align-items-center mb-3">
+                    <div class="col-auto text-right">
+                      <label for="basic">Basic Salary %</label>
                     </div>
-                    <div class="col-md-3 col-sm-3 col-3">
-                      <input type="text" class="form-control" name="basic" id="basic" value="<?php if($sstructure){echo $sstructure['basic']; }?>" placeholder="Basic Salary %" required >
+                    <div class="col">
+                      <input type="text" class="form-control" name="basic" id="basic" value="<?php if($sstructure){echo $sstructure['basic']; }?>" placeholder="Basic Salary %" required>
                     </div>
-                    
-                    <div class="col-md-3 col-sm-3 col-3">
-                      <input type="text" class="form-control" name="remain" id="remain" required>
+                    <div class="col-auto">
+                      <input type="text" class="form-control" name="remain" id="remain" readonly>
                     </div>
-                  </div></br>
-                  <div class="row">
-                    <div class="col-md-4 col-sm-4 col-4 text-right">
-                      <label>House Rent %</label>
+                  </div>
+                  <div class="form-row align-items-center mb-3">
+                    <div class="col-auto text-right">
+                      <label for="hrent">House Rent %</label>
                     </div>
-                    <div class="col-md-4 col-sm-4 col-4">
-                      <input type="text" class="form-control" name="hrent" id="hrent" value="<?php if($sstructure){echo $sstructure['hrent']; }?>" placeholder="House Rent %" required >
+                    <div class="col">
+                      <input type="text" class="form-control" name="hrent" id="hrent" value="<?php if($sstructure){echo $sstructure['hrent']; }?>" placeholder="House Rent %" required>
                     </div>
-                  </div></br>
-                  <div class="row">
-                    <div class="col-md-4 col-sm-4 col-4 text-right">
-                      <label>Medical %</label>
+                  </div>
+                  <div class="form-row align-items-center mb-3">
+                    <div class="col-auto text-right">
+                      <label for="medical">Medical %</label>
                     </div>
-                    <div class="col-md-4 col-sm-4 col-4">
-                      <input type="text" class="form-control" name="medical" id="medical" value="<?php if($sstructure){echo $sstructure['medical']; }?>" placeholder="Medical %" required >
+                    <div class="col">
+                      <input type="text" class="form-control" name="medical" id="medical" value="<?php if($sstructure){echo $sstructure['medical']; }?>" placeholder="Medical %" required>
                     </div>
-                  </div></br>
-                  <div class="row">
-                    <div class="col-md-4 col-sm-4 col-4 text-right">
-                      <label>Transport %</label>
+                  </div>
+                  <div class="form-row align-items-center mb-3">
+                    <div class="col-auto text-right">
+                      <label for="transport">Transport %</label>
                     </div>
-                    <div class="col-md-4 col-sm-4 col-4">
-                      <input type="text" class="form-control" name="transport" id="transport" value="<?php if($sstructure){echo $sstructure['transport']; }?>" placeholder="Transport %" required >
+                    <div class="col">
+                      <input type="text" class="form-control" name="transport" id="transport" value="<?php if($sstructure){echo $sstructure['transport']; }?>" placeholder="Transport %" required>
                     </div>
                   </div>
                 </div>
                 </div>
-                <div class="col-md-5 col-sm-5 col-5" style="padding-right: 30px;">
-                     <h4 style="color: blue;"><b>Leaves</b></h4> 
+                <div class="col-md-5 col-sm-5 col-12" style="padding-right: 30px;">
+                     <h4 class="payroll-section-header"><b>Leaves</b></h4>
                      <hr>
-                     <div class="row">
-                        <div class="col-md-6 col-sm-6 col-6">
-                          <label>Casual Leave (CL)</label>
+                     <div class="form-row mb-2">
+                        <div class="col-auto">
+                          <label for="cl">Casual Leave (CL)</label>
                         </div>
-                        <div class="col-md-6 col-sm-6 col-6">
-                          <input type="text" class="form-control" name="cl" id="cl" value="<?php if($sstructure){echo $sstructure['cl']; }?>" placeholder="CL" required >
+                        <div class="col">
+                          <input type="text" class="form-control" name="cl" id="cl" value="<?php if($sstructure){echo $sstructure['cl']; }?>" placeholder="CL" required>
                         </div>
-                      </div></br>
-                      <!--<div class="row">-->
-                      <!--  <div class="col-md-6 col-sm-6 col-6">-->
-                      <!--    <label>Earned Leave (EL)</label>-->
-                      <!--  </div>-->
-                      <!--  <div class="col-md-6 col-sm-6 col-6">-->
-                      <!--    <input type="text" class="form-control" name="el" id="el" value="<?php if($sstructure){echo $sstructure['el']; }?>" placeholder="EL" required >-->
-                      <!--  </div>-->
-                      <!--</div></br>-->
-                      <div class="row">
-                        <div class="col-md-6 col-sm-6 col-6">
-                          <label>Medical Leave (ML)</label>
+                      </div>
+                      <div class="form-row mb-2">
+                        <div class="col-auto">
+                          <label for="ml">Medical Leave (ML)</label>
                         </div>
-                        <div class="col-md-6 col-sm-6 col-6">
-                          <input type="text" class="form-control" name="ml" id="ml" value="<?php if($sstructure){echo $sstructure['ml']; }?>" placeholder="ML" required >
+                        <div class="col">
+                          <input type="text" class="form-control" name="ml" id="ml" value="<?php if($sstructure){echo $sstructure['ml']; }?>" placeholder="ML" required>
                         </div>
                       </div>
                 </div>

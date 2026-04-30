@@ -75,6 +75,22 @@
                       <input type="text" class="form-control" name="com_vat" placeholder="Company Vat Reg." value="<?php if($company){ ?><?php echo $company->com_vat; ?><?php } ?>">
                     </div>
                     <div class="form-group col-md-4 col-sm-4 col-12">
+                      <label>Bank Account Name</label>
+                      <input type="text" class="form-control" name="bank_account_name" placeholder="Account Name" value="<?php if($company && isset($company->bank_account_name)){ echo $company->bank_account_name; } ?>">
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-12">
+                      <label>Bank Account No</label>
+                      <input type="text" class="form-control" name="bank_account_no" placeholder="Account Number" value="<?php if($company && isset($company->bank_account_no)){ echo $company->bank_account_no; } ?>">
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-12">
+                      <label>Bank Branch</label>
+                      <input type="text" class="form-control" name="bank_branch" placeholder="Branch Name" value="<?php if($company && isset($company->bank_branch)){ echo $company->bank_branch; } ?>">
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-12">
+                      <label>Bank Routing</label>
+                      <input type="text" class="form-control" name="bank_routing" placeholder="Routing Number" value="<?php if($company && isset($company->bank_routing)){ echo $company->bank_routing; } ?>">
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-12">
                       <label>Company Logo</label>
                       <input type="file" name="userfile">
                     </div>

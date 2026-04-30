@@ -5,11 +5,11 @@
     <section class="content-header">
       <div class="container">
         <div class="row mb-2">
-          <div class="col-sm-6">
+          <div class="col-sm-6 payroll-header">
             <h1>Voucher Entry</h1>
           </div>
           <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            <ol class="breadcrumb float-sm-right payroll-breadcrumb">
               <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>Dashboard">Dashboard</a></li>
               <li class="breadcrumb-item active">Voucher Entry</li>
             </ol>
@@ -30,14 +30,15 @@
       <div class="container">
         <div class="row">
           <div class="col-md-12 col-sm-12 col-12">
-            <div class="card">
+            <div class="card payroll-card card-outline card-primary">
               <div class="card-header">
                 <h3 class="card-title">Voucher Entry List</h3>
-                <a href="<?php echo site_url('newCAccount'); ?>" class="btn btn-primary" style="float: right" ><i class="fa fa-plus"></i> New Voucher</a>
-                <!--<button type="button" class="btn btn-primary newAccount" data-toggle="modal" data-target=".bs-example-modal-newAccount" style="float: right" ><i class="fa fa-plus"></i> New Account</button>-->
+                <a href="<?php echo site_url('newCAccount'); ?>" class="btn btn-payroll float-right"><i class="fa fa-plus"></i> New Voucher</a>
+                <!--<button type="button" class="btn btn-payroll newAccount" data-toggle="modal" data-target=".bs-example-modal-newAccount" style="float: right" ><i class="fa fa-plus"></i> New Account</button>-->
               </div>
               <div class="card-body">
-                <table id="example" class="table table-responsive table-bordered">
+                <div class="table-responsive payroll-responsive">
+                <table id="example" class="table table-striped payroll-table">
                   <thead>
                     <tr>
                       <th style="width: 5%;">#SN.</th>
@@ -73,8 +74,8 @@
                     <?php } ?> 
                   </tbody>
                 </table>
+                </div>
               </div>
-            </div>
           </div>
         </div>
       </div>
@@ -83,7 +84,7 @@
     
     <div class="modal fade bs-example-modal-newAccount" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog modal-sm">
-        <div class="modal-content" >
+        <div class="modal-content payroll-card" >
           <div class="modal-header">
             <h4 class="modal-title">Account Entry Information</h4>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
@@ -133,8 +134,8 @@
               </select>
             </div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary"><i class="far fa-save"></i>&nbsp;&nbsp;Submit</button>
-              <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="far fa-window-close"></i>&nbsp;&nbsp;Cancel</button>
+              <button type="submit" class="btn btn-payroll"><i class="far fa-save"></i>&nbsp;&nbsp;Submit</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="far fa-window-close"></i>&nbsp;&nbsp;Cancel</button>
             </div>
           </form>
         </div>
@@ -143,7 +144,7 @@
     
     <div class="modal fade bs-example-modal-euser" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog modal-sm">
-        <div class="modal-content" >
+        <div class="modal-content payroll-card" >
           <div class="modal-header">
             <h4 class="modal-title">Account Entry Information</h4>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
@@ -194,8 +195,8 @@
             </div>
             <input type="hidden" name="catid" id="catid" required >
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary"><i class="far fa-save"></i>&nbsp;&nbsp;Update</button>
-              <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="far fa-window-close"></i>&nbsp;&nbsp;Cancel</button>
+              <button type="submit" class="btn btn-payroll"><i class="far fa-save"></i>&nbsp;&nbsp;Update</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="far fa-window-close"></i>&nbsp;&nbsp;Cancel</button>
             </div>
           </form>
         </div>

@@ -66,6 +66,90 @@ class CI_Controller {
 	public $load;
 
 	/**
+	 * Benchmark
+	 *
+	 * @var	object
+	 */
+	public $benchmark;
+
+	/**
+	 * Config
+	 *
+	 * @var	object
+	 */
+	public $config;
+
+	/**
+	 * Hooks
+	 *
+	 * @var	object
+	 */
+	public $hooks;
+
+	/**
+	 * URI
+	 *
+	 * @var	object
+	 */
+	public $uri;
+
+	/**
+	 * Router
+	 *
+	 * @var	object
+	 */
+	public $router;
+
+	/**
+	 * Output
+	 *
+	 * @var	object
+	 */
+	public $output;
+
+	/**
+	 * Security
+	 *
+	 * @var	object
+	 */
+	public $security;
+
+	/**
+	 * Input
+	 *
+	 * @var	object
+	 */
+	public $input;
+
+	/**
+	 * Lang
+	 *
+	 * @var	object
+	 */
+	public $lang;
+
+	/**
+	 * Session
+	 *
+	 * @var	object
+	 */
+	public $session;
+
+	/**
+	 * Database
+	 *
+	 * @var	object
+	 */
+	public $db;
+
+	/**
+	 * Logger
+	 *
+	 * @var	object
+	 */
+	public $log;
+
+	/**
 	 * Class constructor
 	 *
 	 * @return	void

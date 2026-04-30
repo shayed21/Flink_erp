@@ -73,13 +73,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+$dbHost = getenv('DB_HOST') ?: 'localhost';
+$dbPort = getenv('DB_PORT') ?: '3306';
+$dbName = getenv('DB_NAME') ?: (getenv('DB_DATABASE') ?: 'inflames_demo_erp');
+$dbUser = getenv('DB_USER') ?: (getenv('DB_USERNAME') ?: 'inflames_demo_erp');
+$dbPass = getenv('DB_PASS') ?: (getenv('DB_PASSWORD') ?: 'inflames_demo_erp!@#4');
+
 $db['default'] = array(
 	'dsn'	=> '',
-	// Allow Docker or other environments to override DB connection via env vars
-	'hostname' => getenv('DB_HOST') ?: 'localhost',
-	'username' => getenv('DB_USER') ?: 'inflames_demo_erp',
-	'password' => getenv('DB_PASS') ?: 'inflames_demo_erp!@#4',
-	'database' => getenv('DB_NAME') ?: 'inflames_demo_erp',
+	// Support both Docker-style and conventional DB env var names.
+	'hostname' => $dbHost,
+	'port' => $dbPort,
+	'username' => $dbUser,
+	'password' => $dbPass,
+	'database' => $dbName,
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,

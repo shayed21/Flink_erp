@@ -15,16 +15,24 @@
     <div class="devflink-auth__bg" aria-hidden="true"></div>
 
     <section class="devflink-auth__card" aria-label="DevFlink ERP Sign in">
-      <div class="devflink-auth__brand">
+      <div class="devflink-auth__brand devflink-auth__brand--focus">
         <div class="devflink-auth__logo">
+          <?php
+            $loginLogo = (!empty($company) && !empty($company->com_logo))
+              ? base_url('upload/company/'.$company->com_logo)
+              : base_url('assets/assets/images/DevFlink-Logo-V2.png');
+            $loginLogoAlt = (!empty($company) && !empty($company->com_name))
+              ? $company->com_name
+              : 'DevFlink ERP';
+          ?>
           <img
-            src="<?php echo base_url() . 'upload/company/' . $company->com_logo; ?>"
-            alt="DevFlink ERP"
+            src="<?php echo $loginLogo; ?>"
+            alt="<?php echo $loginLogoAlt; ?>"
             loading="lazy"
           >
         </div>
         <div class="devflink-auth__brandtext">
-          <div class="devflink-auth__product">DevFlink ERP</div>
+          <div class="devflink-auth__product"><?php echo !empty($company->com_name) ? $company->com_name : 'DevFlink ERP'; ?></div>
           <div class="devflink-auth__subtitle">Sign in to continue</div>
         </div>
       </div>
@@ -34,7 +42,7 @@
           <label class="devflink-label" for="username">Email / Mobile</label>
           <div class="devflink-input">
             <span class="devflink-input__icon" aria-hidden="true">
-              <i class="fa-solid fa-user"></i>
+              <i class="fa-solid fa-envelope"></i>
             </span>
             <input
               id="username"
@@ -51,7 +59,7 @@
           <label class="devflink-label" for="password">Password</label>
           <div class="devflink-input">
             <span class="devflink-input__icon" aria-hidden="true">
-              <i class="fa-solid fa-lock"></i>
+              <i class="fa-solid fa-key"></i>
             </span>
             <input
               id="password"
@@ -82,7 +90,7 @@
         <div class="devflink-auth__footer">
           <span>© <?php echo date('Y'); ?> DevFlink</span>
           <span class="devflink-auth__dot">•</span>
-          <span>DevFlink</span>
+          <a href="https://www.devflink.com" target="_blank" rel="noopener noreferrer">DevFlink</a>
         </div>
       </form>
     </section>
@@ -98,6 +106,9 @@
         var isPassword = input.getAttribute('type') === 'password';
         input.setAttribute('type', isPassword ? 'text' : 'password');
         btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        btn.innerHTML = isPassword
+          ? '<i class="fa-regular fa-eye-slash"></i>'
+          : '<i class="fa-regular fa-eye"></i>';
 		});
     })();
 	</script>

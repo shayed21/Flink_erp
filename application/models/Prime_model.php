@@ -593,12 +593,13 @@ public function account_current_balance($atid)
 
 public function get_journal_voucher_data()
   {
-  $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+  $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 //->where('vuType',10)
                 ->where('vstatus',1)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
   
@@ -609,14 +610,15 @@ public function get_djournal_voucher_data($sdate,$edate,$vuType)
   {
   if($vuType == 'All')
     {
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('vuDate >=', $sdate)
                 ->where('vuDate <=', $edate)
                 //->where('vuType',10)
                 ->where('vstatus',1)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -626,7 +628,8 @@ public function get_djournal_voucher_data($sdate,$edate,$vuType)
     $stype = substr($vuType,0,1);
     $catid = substr($vuType,1);
     //var_dump($stype); var_dump($catid); exit();
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('vuDate >=', $sdate)
@@ -635,7 +638,7 @@ public function get_djournal_voucher_data($sdate,$edate,$vuType)
                 ->where('vstatus',1)
                 ->where('voucher_particular.catype',$stype)
                 ->where('voucher_particular.caid',$catid)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -647,14 +650,15 @@ public function get_mjournal_voucher_data($month,$year,$vuType)
   {
   if($vuType == 'All')
     {
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('MONTH(vuDate)',$month)
                 ->where('YEAR(vuDate)',$year)
                 //->where('vuType',10)
                 ->where('vstatus',1)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -664,7 +668,8 @@ public function get_mjournal_voucher_data($month,$year,$vuType)
     $stype = substr($vuType,0,1);
     $catid = substr($vuType,1);
     //var_dump($stype); var_dump($catid); exit();
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('MONTH(vuDate)',$month)
@@ -673,7 +678,7 @@ public function get_mjournal_voucher_data($month,$year,$vuType)
                 ->where('vstatus',1)
                 ->where('voucher_particular.catype',$stype)
                 ->where('voucher_particular.caid',$catid)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -685,13 +690,14 @@ public function get_yjournal_voucher_data($year,$vuType)
   {
   if($vuType == 'All')
     {
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('YEAR(vuDate)',$year)
                 //->where('vuType',10)
                 ->where('vstatus',1)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -701,7 +707,8 @@ public function get_yjournal_voucher_data($year,$vuType)
     $stype = substr($vuType,0,1);
     $catid = substr($vuType,1);
     //var_dump($stype); var_dump($catid); exit();
-    $query = $this->db->select("vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes,voucher_particular.*")
+    $query = $this->db->distinct()
+                ->select("vaucher.vuid,vaucher.vuType,vaucher.vuDate,vaucher.vuCode,vaucher.notes")
                 ->from('voucher_particular')
                 ->join('vaucher','vaucher.vuid = voucher_particular.vuid','left')
                 ->where('YEAR(vuDate)',$year)
@@ -709,7 +716,7 @@ public function get_yjournal_voucher_data($year,$vuType)
                 ->where('vstatus',1)
                 ->where('voucher_particular.catype',$stype)
                 ->where('voucher_particular.caid',$catid)
-                ->group_by('vaucher.vuCode')
+                ->order_by('vaucher.vuid','DESC')
                 ->get()
                 ->result();
     }
@@ -7198,6 +7205,104 @@ public function dashboard_last_n_days_sales_purchase($days = 30)
       ];
 }
 
+/**
+ * Dashboard: last N months sales & purchase totals (real data)
+ * Returns: ['labels'=>[], 'sales'=>[], 'purchase'=>[]]
+ */
+public function dashboard_last_n_months_sales_purchase($months = 6)
+  {
+  $months = (int) $months;
+  if ($months < 1) { $months = 1; }
+  if ($months > 24) { $months = 24; }
+
+  $end = new DateTime('first day of this month');
+  $start = (clone $end)->modify('-'.($months - 1).' months');
+
+  $salesMap = [];
+  $purchaseMap = [];
+
+  $salesQ = $this->db->select("DATE_FORMAT(saDate, '%Y-%m') as ym, SUM(tAmount) as total", false)
+                    ->from('sales')
+                    ->where('saDate >=', $start->format('Y-m-01'))
+                    ->where('saDate <=', (clone $end)->modify('last day of this month')->format('Y-m-d'))
+                    ->group_by("DATE_FORMAT(saDate, '%Y-%m')", false)
+                    ->get()
+                    ->result();
+
+  foreach ($salesQ as $row)
+    {
+    $salesMap[$row->ym] = (float) $row->total;
+    }
+
+  $purchaseQ = $this->db->select("DATE_FORMAT(puDate, '%Y-%m') as ym, SUM(tAmount) as total", false)
+                       ->from('purchase')
+                       ->where('puDate >=', $start->format('Y-m-01'))
+                       ->where('puDate <=', (clone $end)->modify('last day of this month')->format('Y-m-d'))
+                       ->group_by("DATE_FORMAT(puDate, '%Y-%m')", false)
+                       ->get()
+                       ->result();
+
+  foreach ($purchaseQ as $row)
+    {
+    $purchaseMap[$row->ym] = (float) $row->total;
+    }
+
+  $labels = [];
+  $sales = [];
+  $purchase = [];
+  $cursor = clone $start;
+  for ($i = 0; $i < $months; $i++)
+    {
+    $key = $cursor->format('Y-m');
+    $labels[] = $cursor->format('M Y');
+    $sales[] = isset($salesMap[$key]) ? $salesMap[$key] : 0;
+    $purchase[] = isset($purchaseMap[$key]) ? $purchaseMap[$key] : 0;
+    $cursor->modify('+1 month');
+    }
+
+  return [
+    'labels' => $labels,
+    'sales' => $sales,
+    'purchase' => $purchase
+      ];
+}
+
+/**
+ * Dashboard: sales grouped by weekday for the last N days.
+ * Returns: ['labels'=>[], 'sales'=>[]]
+ */
+public function dashboard_sales_weekday_breakdown($days = 30)
+  {
+  $days = (int) $days;
+  if ($days < 1) { $days = 1; }
+  if ($days > 120) { $days = 120; }
+
+  $end = new DateTime('today');
+  $start = (clone $end)->modify('-'.($days - 1).' days');
+
+  $weekdayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  $weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+
+  $salesQ = $this->db->select('saDate, SUM(tAmount) as total', false)
+                    ->from('sales')
+                    ->where('saDate >=', $start->format('Y-m-d'))
+                    ->where('saDate <=', $end->format('Y-m-d'))
+                    ->group_by('saDate')
+                    ->get()
+                    ->result();
+
+  foreach ($salesQ as $row)
+    {
+    $weekday = (int) date('w', strtotime($row->saDate));
+    $weekdayTotals[$weekday] += (float) $row->total;
+    }
+
+  return [
+    'labels' => $weekdayLabels,
+    'sales' => $weekdayTotals
+      ];
+}
+
 public function office_time_update($offdata,$result)
   {
   $query = $this->db->where_not_in('ot_id',$result)
@@ -8604,4 +8709,3 @@ public function get_product_stock_details_data()
 
 
 }
-

@@ -30,12 +30,21 @@ public function index()
   $data['tpurchase'] = $this->pm->total_purchases_amount();
   $data['sreturn'] = $this->pm->total_sreturns_amount();
   $data['preturn'] = $this->pm->total_preturns_amount();
+  $data['stock'] = $this->pm->total_stock();
+  $data['customer'] = $this->pm->total_customer();
+  $data['supplier'] = $this->pm->total_supplier();
+  $data['products_count'] = $this->pm->count_all('products');
+  $data['sales_count'] = $this->pm->count_all('sales');
+  $data['purchase_count'] = $this->pm->count_all('purchase');
+  $data['users_count'] = $this->pm->count_all('users');
   
-    //best sale part
+  // best sale part
   $data['sales'] = $this->pm->get_top_sales_product_data();
 
-  // charts (real data) - last 30 days sales vs purchase
+  // charts (real data)
   $data['sp_30'] = $this->pm->dashboard_last_n_days_sales_purchase(30);
+  $data['sp_6m'] = $this->pm->dashboard_last_n_months_sales_purchase(6);
+  $data['sales_weekday'] = $this->pm->dashboard_sales_weekday_breakdown(30);
     
   $this->load->view('home',$data);
 }
@@ -116,9 +125,29 @@ public function company_profile()
   $this->load->view('company_profile',$data);
 }
 
+private function ensure_company_bank_fields()
+  {
+  $bankFields = [
+    'bank_account_name' => "ALTER TABLE `com_profile` ADD `bank_account_name` VARCHAR(150) DEFAULT NULL AFTER `com_simg`",
+    'bank_account_no'   => "ALTER TABLE `com_profile` ADD `bank_account_no` VARCHAR(100) DEFAULT NULL AFTER `bank_account_name`",
+    'bank_branch'       => "ALTER TABLE `com_profile` ADD `bank_branch` VARCHAR(150) DEFAULT NULL AFTER `bank_account_no`",
+    'bank_routing'      => "ALTER TABLE `com_profile` ADD `bank_routing` VARCHAR(100) DEFAULT NULL AFTER `bank_branch`"
+  ];
+
+  foreach($bankFields as $field => $sql)
+    {
+    if(!$this->db->field_exists($field,'com_profile'))
+      {
+      $this->db->query($sql);
+      }
+    }
+}
+
 
 public function save_company_profile()
   {
+  $this->ensure_company_bank_fields();
+
   $info = $this->input->post();
       //var_dump('hello'); exit();
   $config['upload_path'] = './upload/company/';
@@ -178,6 +207,10 @@ public function save_company_profile()
     'com_fab'     => $info['com_fab'],
     'com_logo'    => $limg,
     'com_simg'    => $simg,
+    'bank_account_name' => isset($info['bank_account_name']) ? $info['bank_account_name'] : '',
+    'bank_account_no'   => isset($info['bank_account_no']) ? $info['bank_account_no'] : '',
+    'bank_branch'       => isset($info['bank_branch']) ? $info['bank_branch'] : '',
+    'bank_routing'      => isset($info['bank_routing']) ? $info['bank_routing'] : '',
     'com_balance' => $info['balance'],
     'equipment'   => $info['equipment'],
     'regby'       => $_SESSION['uid']

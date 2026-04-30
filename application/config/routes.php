@@ -215,6 +215,9 @@ $route['workDays'] = 'Hradmin/working_day_setup';
 $route['offTime'] = 'Hradmin/office_time_setup';
 $route['sStructure'] = 'Hradmin/salary_structure_setup';
 
+// Payroll central dashboard
+$route['payroll'] = 'Payroll';
+
 $route['empAttend'] = 'Hradmin/employee_attendance';
 $route['newempAttend'] = 'Hradmin/new_employee_attendance';
 $route['empAReport'] = 'Hradmin/emp_attendance_report';
@@ -300,4 +303,17 @@ $route['Workschedule'] = 'Workschedule/work_schedule_list';
 $route['newWSchedule'] = 'Workschedule/new_work_schedule';
 $route['viewWSchedule/(:num)'] = 'Workschedule/view_work_schedule/$1';
 $route['editWSchedule/(:num)'] = 'Workschedule/edit_work_schedule/$1';
+
+// Sales Quotation Migration (run once to create tables)
+$route['migrateQuotation'] = 'MigrateQuotation/run';
+
+// Sales Quotation Routes
+$route['SalesQuotation'] = 'SalesQuotation';
+$route['newSalesQuotation'] = 'SalesQuotation/new_quotation';
+$route['viewSalesQuotation/(:num)'] = 'SalesQuotation/view_quotation/$1';
+$route['editSalesQuotation/(:num)'] = 'SalesQuotation/edit_quotation/$1';
+$route['deleteSalesQuotation/(:num)'] = 'SalesQuotation/delete_quotation/$1';
+$route['convertQuotation/(:num)'] = 'SalesQuotation/convert_to_sale/$1';
+$route['quotationStatus/(:num)/(:any)'] = 'SalesQuotation/update_status/$1/$2';
+$route['duplicateSalesQuotation/(:num)'] = 'SalesQuotation/duplicate_quotation/$1';
 
