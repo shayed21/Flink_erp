@@ -1,36 +1,83 @@
-version: "3.8"
-
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: erp_app
-    ports:
-      - "8092:80"
+    restart: unless-stopped
     environment:
-      TZ: Asia/Dhaka
+      TZ: ${TZ:-Asia/Dhaka}
+      CI_ENV: ${CI_ENV:-production}
+      APP_BASE_URL: ${APP_BASE_URL}
+      FORCE_HTTPS: ${FORCE_HTTPS:-true}
       DB_HOST: db
-      DB_USER: inflames_demo_erp
-      DB_PASS: "inflames_demo_erp!@#4"
-      DB_NAME: inflames_demo_erp
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     depends_on:
       - db
+    volumes:
+      - uploads_data:/var/www/html/upload
+      - sessions_data:/var/www/html/application/sessions
+      - ./application/logs:/var/www/html/application/logs
 
   db:
     image: mysql:5.7
     container_name: erp_db
     restart: unless-stopped
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --sql-mode=
     environment:
-      MYSQL_ROOT_PASSWORD: "root_password_change_me"
-      MYSQL_DATABASE: inflames_demo_erp
-      MYSQL_USER: inflames_demo_erp
-      MYSQL_PASSWORD: "inflames_demo_erp!@#4"
-      TZ: Asia/Dhaka
+      TZ: ${TZ:-Asia/Dhaka}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
     volumes:
       - db_data:/var/lib/mysql
-      - ./inflames_demo_erp.sql:/docker-entrypoint-initdb.d/01_inflames_demo_erp.sql:ro
+      - ./schema/initial.sql:/docker-entrypoint-initdb.d/01_initial.sql:ro
       - ./database_updates_brands.sql:/docker-entrypoint-initdb.d/02_brands.sql:ro
       - ./database_updates_warranty_service.sql:/docker-entrypoint-initdb.d/03_warranty_service.sql:ro
 
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: erp_nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      DOMAIN_WWW: ${DOMAIN_WWW}
+      NGINX_MAX_UPLOAD_SIZE: ${NGINX_MAX_UPLOAD_SIZE:-50m}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/templates:/etc/nginx/templates:ro
+      - letsencrypt_data:/etc/letsencrypt
+      - certbot_webroot:/var/www/certbot
+      - uploads_data:/var/www/html/upload:ro
+    command: >
+      /bin/sh -c "envsubst '$$DOMAIN_NAME $$DOMAIN_WWW $$NGINX_MAX_UPLOAD_SIZE'
+      < /etc/nginx/templates/default.conf.template
+      > /etc/nginx/conf.d/default.conf
+      && nginx -g 'daemon off;'"
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: erp_certbot
+    profiles:
+      - tools
+    volumes:
+      - letsencrypt_data:/etc/letsencrypt
+      - certbot_webroot:/var/www/certbot
+
 volumes:
   db_data:
+  uploads_data:
+  sessions_data:
+  letsencrypt_data:
+  certbot_webroot:
 

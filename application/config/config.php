@@ -24,10 +24,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 */
 // $config['base_url'] = '';
-
-$config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != "off") ? "https" : "http");
-$config['base_url'] .= "://".$_SERVER['HTTP_HOST'];
-$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+$appBaseUrl = getenv('APP_BASE_URL');
+if (!empty($appBaseUrl)) {
+	$config['base_url'] = rtrim($appBaseUrl, '/').'/';
+} else {
+	$config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != "off") ? "https" : "http");
+	$config['base_url'] .= "://".$_SERVER['HTTP_HOST'];
+	$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -407,7 +411,8 @@ $config['sess_regenerate_destroy'] = FALSE;
 $config['cookie_prefix']	= '';
 $config['cookie_domain']	= '';
 $config['cookie_path']		= '/';
-$config['cookie_secure']	= FALSE;
+$forceHttps = strtolower((string) getenv('FORCE_HTTPS'));
+$config['cookie_secure']	= in_array($forceHttps, array('1', 'true', 'yes'), TRUE);
 $config['cookie_httponly'] 	= FALSE;
 
 /*
@@ -525,4 +530,5 @@ $config['rewrite_short_tags'] = FALSE;
 | Comma-separated:	'10.0.1.200,192.168.5.0/24'
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
-$config['proxy_ips'] = '';
+$trustProxy = strtolower((string) getenv('TRUST_PROXY'));
+$config['proxy_ips'] = in_array($trustProxy, array('1', 'true', 'yes'), TRUE) ? '172.16.0.0/12,10.0.0.0/8,192.168.0.0/16' : '';

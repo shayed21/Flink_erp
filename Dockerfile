@@ -14,25 +14,22 @@ RUN apt-get update && apt-get install -y \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
-# Set the working directory inside the container
 WORKDIR /var/www/html
 
-# Copy application source into the container
 COPY . /var/www/html
 
-# Create sessions directory and ensure correct permissions for web server
-RUN mkdir -p /var/www/html/application/sessions \
+# Create writable runtime directories and secure permissions
+RUN mkdir -p /var/www/html/application/sessions /var/www/html/application/logs /var/www/html/upload \
     && chown -R www-data:www-data /var/www/html \
     && find /var/www/html -type f -exec chmod 644 {} \; \
     && find /var/www/html -type d -exec chmod 755 {} \; \
-    && chmod 777 /var/www/html/application/sessions
+    && chmod 775 /var/www/html/application/sessions /var/www/html/application/logs /var/www/html/upload
 
-# Configure Apache VirtualHost to allow .htaccess overrides (if present)
+# Allow .htaccess rewrite rules and use container env variables in Apache
 RUN sed -i 's#<Directory /var/www/>#<Directory /var/www/>\\n    AllowOverride All#' /etc/apache2/apache2.conf
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
-# Expose Apache HTTP port
 EXPOSE 80
 
-# Use the default Apache start command
 CMD ["apache2-foreground"]
 
